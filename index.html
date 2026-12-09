@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BatikLab</title>
+<link rel="icon" type="image/svg+xml" href="media/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
@@ -137,6 +138,12 @@
   .final{text-align:center;background:var(--paper)}
   .wa{display:inline-flex;align-items:center;gap:10px;background:#1f9d55;color:#fff;padding:14px 28px;border-radius:980px;font-weight:700;font-size:17px;margin-top:30px}
   .small{margin-top:18px;color:var(--mute);font-size:14px}
+  .qr-sec{padding:110px 20px}
+  .qr-card{max-width:880px;margin:auto;background:#fff;border-radius:32px;padding:48px;display:flex;align-items:center;gap:48px;box-shadow:0 30px 60px -40px rgba(20,36,79,.35)}
+  .qr-card img{width:260px;height:260px;flex-shrink:0;background:#fff;border-radius:16px}
+  .qr-p{font-size:19px;color:var(--mute);margin-top:14px;line-height:1.45}
+  .qr-url{margin-top:18px;font-weight:600;color:var(--navy);font-size:16px}
+  @media(max-width:760px){.qr-card{flex-direction:column;text-align:center;padding:36px 24px;gap:24px}.qr-card .h2{text-align:center!important}.qr-card img{width:220px;height:220px}}
   footer{color:var(--mute);font-size:12px;padding:24px 20px 36px}
   footer .wrap{border-top:1px solid #e3ddd2;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
@@ -148,7 +155,7 @@
 
 <nav>
   <div class="nav-in">
-    <a href="#" class="logo"><i class="pat" data-motif="0"></i>BatikLab</a>
+    <a href="#" class="logo"><img src="media/favicon.svg" alt="" width="24" height="24">BatikLab</a>
     <div class="nav-r">
       <div class="lang" id="lang"><button data-l="bm" class="on">BM</button><button data-l="en">EN</button></div>
       <a href="#reka" class="nav-cta" data-en="Design yours">Reka</a>
@@ -255,8 +262,18 @@
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
+<section class="qr-sec">
+  <div class="qr-card reveal">
+    <img src="media/qr.svg" alt="QR code to harithnabilf.github.io/batiklab">
+    <div>
+      <h2 class="h2" style="text-align:left" data-en="Scan to visit us.">Imbas untuk lawati kami.</h2>
+      <p class="qr-p" data-en="Open BatikLab on your phone and design your own pattern.">Buka BatikLab di telefon anda dan reka corak sendiri.</p>
+      <p class="qr-url">harithnabilf.github.io/batiklab</p>
+    </div>
+  </div>
+</section>
+
+<footer>  <div class="wrap">
     <span data-en="© 2026 BatikLab. Made in Malaysia.">© 2026 BatikLab. Buatan Malaysia.</span>
     <span>Prompt to Profit, FTSM UKM</span>
   </div>
