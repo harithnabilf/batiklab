@@ -80,6 +80,15 @@
   .item.set p{color:#5a4518}
   @media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}
 
+  .setlab{padding:0 20px 110px}
+  .setwrap{max-width:1080px;margin:auto;background:linear-gradient(150deg,#f6e6b8,#d4ae5a);border-radius:32px;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:30px;padding:64px 56px;overflow:hidden}
+  .set-show{display:flex;align-items:flex-end;justify-content:center;gap:22px}
+  .set-txt .eyebrow{color:var(--maroon)}
+  .set-txt h2{font-size:clamp(36px,4.6vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+  .set-txt p{font-size:19px;color:#5a4518;margin-top:12px;line-height:1.45}
+  .set-price{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:18px 0 22px}
+  .set-price s{font-size:20px;font-weight:500;color:#8a7440;margin-left:6px}
+  @media(max-width:860px){.setwrap{grid-template-columns:minmax(0,1fr);padding:44px 24px;text-align:center}.set-show{zoom:.55}}
   /* studio */
   .studio{background:var(--cream)}
   .studio-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin-top:56px}
@@ -170,11 +179,26 @@
       <a href="#reka" class="item reveal"><div class="show"><div class="strap pat" data-motif="1" style="transform:scale(.62)"><div class="face">10:09</div></div></div><h3>Watch Strap</h3><p data-en="20 and 22mm, for Apple Watch and Galaxy Watch.">20 dan 22mm, untuk Apple Watch dan Galaxy Watch.</p><div class="p">RM35</div></a>
       <a href="#reka" class="item reveal"><div class="show"><div class="mat pat" data-motif="2" style="width:230px;height:100px;border-radius:12px"></div></div><h3>Desk Mat</h3><p data-en="80 × 30cm, room for a keyboard and mouse.">80 × 30cm, muat papan kekunci dan tetikus.</p><div class="p">RM45</div></a>
       <a href="#reka" class="item reveal"><div class="show"><div class="pouch pat" data-motif="3"></div></div><h3>Tech Pouch</h3><p data-en="For your charger, cables and power bank.">Untuk pengecas, kabel dan power bank.</p><div class="p">RM25</div></a>
-      <a href="#reka" class="item set reveal"><div class="show" style="gap:8px;align-items:flex-end;padding-bottom:30px"><div class="laptop pat" data-motif="2" style="width:120px;height:84px;border-radius:10px"></div><div class="phone pat" data-motif="2" style="width:50px;height:100px;border-radius:12px"></div><div class="pods pat" data-motif="2" style="width:44px;height:38px;border-radius:15px"></div></div><h3>Set Lab 3-in-1</h3><p data-en="Sleeve, phone case and AirPods case in one pattern. You save RM18.">Sleeve, phone case dan AirPods case dalam satu corak. Jimat RM18.</p><div class="p">RM99</div></a>
     </div>
   </div>
 </section>
 
+<section class="setlab">
+  <div class="setwrap reveal">
+    <div class="set-show">
+      <div class="laptop pat" data-motif="2" style="width:300px;height:210px;border-radius:20px"></div>
+      <div class="phone pat" data-motif="2" style="width:118px;height:240px;border-radius:28px"><div class="cam" style="width:50px;height:50px;border-radius:14px;top:11px;left:11px"></div></div>
+      <div class="pods pat" data-motif="2" style="width:100px;height:86px;border-radius:34px"></div>
+    </div>
+    <div class="set-txt">
+      <div class="eyebrow" data-en="Save RM18">Jimat RM18</div>
+      <h2 data-en="Set Lab 3-in-1.">Set Lab 3-in-1.</h2>
+      <p data-en="A laptop sleeve, phone case and AirPods case in one matching pattern.">Laptop sleeve, phone case dan AirPods case dalam satu corak yang sepadan.</p>
+      <div class="set-price">RM99 <s>RM117</s></div>
+      <a href="#reka" class="btn" data-en="Design your set">Reka set anda</a>
+    </div>
+  </div>
+</section>
 <section id="reka" class="studio">
   <div class="wrap">
     <h2 class="h2 reveal" data-en="Design your own.">Reka sendiri.</h2>
