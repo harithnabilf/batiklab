@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BatikLab — Tradisi Di Hujung Jari</title>
+<title>BatikLab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 <style>
@@ -57,6 +57,29 @@
   .pods{width:130px;height:112px;border-radius:44px 44px 40px 40px;position:relative;box-shadow:0 24px 40px -16px rgba(20,36,79,.45)}
   .pods:before{content:"";position:absolute;left:0;right:0;top:38px;border-top:2px solid rgba(0,0,0,.35)}
   .pods:after{content:"";position:absolute;right:-14px;top:8px;width:22px;height:22px;border-radius:50%;border:4px solid var(--gold)}
+  .ipad{width:250px;height:330px;border-radius:26px;position:relative;box-shadow:0 30px 60px -20px rgba(20,36,79,.45),inset 0 0 0 3px rgba(0,0,0,.22)}
+  .ipad:before{content:"";position:absolute;top:16px;left:16px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#4a5568,#0b0b0f 60%);border:3px solid rgba(15,15,20,.85)}
+  .ipad:after{content:"";position:absolute;left:50%;top:-4px;width:70px;height:5px;margin-left:-35px;border-radius:3px;background:var(--gold)}
+  .strap{width:66px;height:310px;border-radius:16px;position:relative;box-shadow:0 24px 40px -16px rgba(20,36,79,.45)}
+  .strap .face{position:absolute;left:50%;top:50%;width:118px;height:138px;margin:-69px 0 0 -59px;border-radius:32px;background:#111;box-shadow:inset 0 0 0 4px #2a2a30,0 10px 25px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#e9c46a;font-weight:700;font-size:26px;letter-spacing:-.02em}
+  .strap .face:after{content:"";position:absolute;right:-6px;top:34px;width:7px;height:24px;border-radius:3px;background:#3a3a40}
+  .mat{width:420px;height:180px;border-radius:18px;position:relative;box-shadow:0 24px 40px -18px rgba(20,36,79,.45)}
+  .mat:before{content:"";position:absolute;inset:7px;border:2px dashed rgba(233,196,106,.7);border-radius:13px}
+  .pouch{width:200px;height:130px;border-radius:18px 18px 30px 30px;position:relative;box-shadow:0 24px 40px -16px rgba(20,36,79,.45)}
+  .pouch:before{content:"";position:absolute;left:12px;right:12px;top:14px;border-top:3px dashed rgba(233,196,106,.85)}
+  .pouch:after{content:"";position:absolute;left:18px;top:6px;width:14px;height:26px;border-radius:4px;background:linear-gradient(#e9c46a,#b8862f)}
+  /* MORE LINEUP */
+  .more{background:#fff;padding-bottom:80px}
+  .lineup{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+  .li{min-width:0;overflow:hidden;background:var(--paper);border-radius:26px;padding:30px 18px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .25s}
+  .li:hover{transform:translateY(-4px)}
+  .li .show{height:260px;display:flex;align-items:center;justify-content:center}
+  .li .new{font-size:12px;font-weight:700;color:var(--maroon);letter-spacing:.04em;margin-bottom:4px}
+  .li h5{font-size:21px;letter-spacing:-.02em}
+  .li p{font-size:14px;color:var(--mute);margin-top:4px;min-height:38px}
+  .li .p{font-size:17px;font-weight:600;margin-top:8px}
+  .li .btn{margin-top:14px;font-size:14px;padding:9px 20px}
+  @media(max-width:960px){.lineup{grid-template-columns:1fr 1fr}}
   .float{animation:float 6s ease-in-out infinite}
   .float.d2{animation-delay:-2s}.float.d3{animation-delay:-4s}
   @keyframes float{50%{transform:translateY(-12px)}}
@@ -191,7 +214,7 @@
   <div class="nav-in">
     <a href="#" class="logo"><i class="pat" data-motif="0"></i>BatikLab</a>
     <div class="nav-links">
-      <a href="#produk">Laptop</a><a href="#produk">Telefon</a><a href="#produk">AirPods</a><a href="#corak">Corak</a><a href="#reka">Reka Sendiri</a><a href="#cerita">Cerita Kami</a>
+      <a href="#produk">Laptop</a><a href="#produk">Telefon</a><a href="#produk">AirPods</a><a href="#lagi">iPad &amp; Lagi</a><a href="#corak">Corak</a><a href="#reka">Reka Sendiri</a><a href="#cerita">Cerita Kami</a>
     </div>
     <div style="display:flex;gap:10px;align-items:center">
       <div class="lang" id="lang"><button data-l="bm" class="on">BM</button><button data-l="en">EN</button></div>
@@ -205,7 +228,7 @@
   <h1>Batik<em>Lab.</em></h1>
   <p class="sub">Tradisi di hujung jari.</p>
   <div class="ctas">
-    <a href="#beli" class="btn">Beli Set Lab — RM99</a>
+    <a href="#beli" class="btn">Beli Set Lab · RM99</a>
     <a href="#cerita" class="btn ghost">Ketahui lebih lanjut</a>
   </div>
   <div class="stage">
@@ -250,6 +273,19 @@
   </div>
 </div>
 
+<section id="lagi" class="more">
+  <div class="wrap" style="max-width:1200px">
+    <h2 class="h2 reveal">Lagi untuk setup anda.</h2>
+    <p class="lead reveal">Dari meja belajar ke pergelangan tangan. Satu corak batik untuk semua gajet anda.</p>
+    <div class="lineup">
+      <div class="li reveal"><div class="show"><div class="ipad pat" data-motif="0" style="transform:scale(.72)"></div></div><div class="new">Baharu</div><h5>iPad Case</h5><p>Folio magnetik untuk iPad &amp; iPad Air</p><div class="p">RM59</div><a href="#beli" class="btn">Beli</a></div>
+      <div class="li reveal"><div class="show"><div class="strap pat" data-motif="1" style="transform:scale(.78)"><div class="face">10:09</div></div></div><div class="new">Baharu</div><h5>Watch Strap</h5><p>Apple Watch &amp; Galaxy Watch, 20/22mm</p><div class="p">RM35</div><a href="#beli" class="btn">Beli</a></div>
+      <div class="li reveal"><div class="show"><div class="mat pat" data-motif="2" style="width:230px;height:100px;border-radius:12px"></div></div><div class="new">Baharu</div><h5>Desk Mat</h5><p>Alas meja &amp; mouse pad besar 80×30cm</p><div class="p">RM45</div><a href="#beli" class="btn">Beli</a></div>
+      <div class="li reveal"><div class="show"><div class="pouch pat" data-motif="3"></div></div><div class="new">Baharu</div><h5>Tech Pouch</h5><p>Simpan charger, kabel &amp; power bank</p><div class="p">RM25</div><a href="#beli" class="btn">Beli</a></div>
+    </div>
+  </div>
+</section>
+
 <section id="corak" class="picker">
   <div class="wrap">
     <h2 class="h2 reveal">Pilih corak anda.</h2>
@@ -276,7 +312,7 @@
           <div id="cuMain" class="laptop pat"><div class="tag" id="cuTag">BATIKLAB</div></div>
         </div>
         <div class="seg" id="cuProd">
-          <button class="on" data-p="laptop">Laptop Sleeve</button><button data-p="phone">Phone Case</button><button data-p="pods">AirPods Case</button>
+          <button class="on" data-p="laptop">Laptop Sleeve</button><button data-p="phone">Phone Case</button><button data-p="pods">AirPods</button><button data-p="ipad">iPad</button><button data-p="strap">Watch Strap</button><button data-p="mat">Desk Mat</button>
         </div>
       </div>
       <div class="studio-ctl">
@@ -320,7 +356,7 @@
     <p class="lead reveal">Pelajar IPT dapat diskaun 10% dengan kad matrik. Penghantaran percuma seluruh Malaysia untuk pesanan melebihi RM80.</p>
     <div class="cards">
       <div class="card reveal"><div class="mini"><div class="laptop pat" data-motif="0" style="width:170px;height:118px;border-radius:14px"></div></div><h5>Laptop Sleeve</h5><div class="p">RM49</div><div class="s">13" / 14" · neoprena berlapis</div><a href="#akhir" class="btn">Beli</a></div>
-      <div class="card reveal"><div class="mini"><div class="phone pat" data-motif="3" style="width:72px;height:146px;border-radius:18px"><div class="cam" style="width:30px;height:30px;border-radius:9px;top:7px;left:7px"></div></div></div><h5>Phone Case</h5><div class="p">RM39</div><div class="s">iPhone 13–17 · Samsung S series</div><a href="#akhir" class="btn">Beli</a></div>
+      <div class="card reveal"><div class="mini"><div class="phone pat" data-motif="3" style="width:72px;height:146px;border-radius:18px"><div class="cam" style="width:30px;height:30px;border-radius:9px;top:7px;left:7px"></div></div></div><h5>Phone Case</h5><div class="p">RM39</div><div class="s">iPhone 13-17 · Samsung S series</div><a href="#akhir" class="btn">Beli</a></div>
       <div class="card reveal"><div class="mini"><div class="pods pat" data-motif="1" style="width:100px;height:86px;border-radius:34px"></div></div><h5>AirPods Case</h5><div class="p">RM29</div><div class="s">AirPods 3 / Pro / Pro 2</div><a href="#akhir" class="btn">Beli</a></div>
       <div class="card best reveal"><div class="mini" style="gap:8px;align-items:flex-end"><div class="laptop pat" data-motif="2" style="width:96px;height:68px;border-radius:9px"></div><div class="phone pat" data-motif="2" style="width:40px;height:80px;border-radius:11px"></div><div class="pods pat" data-motif="2" style="width:38px;height:33px;border-radius:13px"></div></div><h5>Set Lab 3-in-1</h5><div class="p">RM99</div><div class="s">Jimat RM18 · corak sepadan</div><a href="#akhir" class="btn" style="background:var(--gold);color:#2a1d05">Beli set</a></div>
     </div>
@@ -406,15 +442,17 @@ const PAL={bg:["#14244f","#5e1222","#1d4d43","#efe4cf","#111111","#f2c6c2","#3b2
   leaf:["#1f7a72","#2b5d4f","#a7c957","#1f6f6b","#c9a24a","#81b29a","#3d5a80"],
   line:["#e9c46a","#f3e3c3","#ffffff","#8a1c2b","#111111","#c9a24a"]};
 const cu={bg:"#14244f",petal:"#b3263a",petal2:"#e06a5a",leaf:"#1f7a72",line:"#e9c46a",scale:150,prod:"laptop"};
-const BASE={laptop:49,phone:39,pods:29};
+const BASE={laptop:49,phone:39,pods:29,ipad:59,strap:35,mat:45};
+const CU_SCALE={pods:"scale(1.8)",phone:"scale(1.05)",ipad:"scale(.95)",strap:"scale(1.15)",mat:"scale(1.05)"};
 function renderCu(){
   const el=document.getElementById("cuMain");
   el.className=cu.prod+" pat";
   el.style.backgroundImage=patternSVG({...cu,petal2:cu.petal});
   el.style.backgroundColor=cu.bg;el.style.backgroundSize=cu.scale+"px "+cu.scale+"px";
-  el.querySelector(".cam")?.remove();
+  el.querySelectorAll(".cam,.face").forEach(x=>x.remove());
   if(cu.prod==="phone"){const c=document.createElement("div");c.className="cam";el.prepend(c)}
-  el.style.transform=cu.prod==="pods"?"scale(1.8)":cu.prod==="phone"?"scale(1.05)":"none";
+  if(cu.prod==="strap"){const c=document.createElement("div");c.className="face";c.textContent="10:09";el.prepend(c)}
+  el.style.transform=CU_SCALE[cu.prod]||"none";
   const n=document.getElementById("cuName").value.trim();
   const t=document.getElementById("cuTag");t.textContent=n.toUpperCase();t.style.display=n?"block":"none";
   document.getElementById("cuPrice").textContent="RM"+(BASE[cu.prod]+15);
@@ -436,7 +474,7 @@ document.querySelectorAll(".stage .pat").forEach(el=>el.style.transition="backgr
 const EN={
 "Diskaun":"Get","10% pelajar":"10% student","untuk semua produk. Set Lab 3-in-1 kini RM99.":"discount on everything. Set Lab 3-in-1 now RM99.","Beli sekarang ›":"Shop now ›",
 "Telefon":"Phone","Corak":"Patterns","Reka Sendiri":"Design Your Own","Cerita Kami":"Our Story","Beli":"Buy",
-"Baharu · Koleksi Bunga Raya":"New · Bunga Raya Collection","Tradisi di hujung jari.":"Tradition at your fingertips.","Beli Set Lab — RM99":"Buy Set Lab — RM99","Ketahui lebih lanjut":"Learn more",
+"Baharu · Koleksi Bunga Raya":"New · Bunga Raya Collection","Tradisi di hujung jari.":"Tradition at your fingertips.","Beli Set Lab · RM99":"Buy Set Lab · RM99","Ketahui lebih lanjut":"Learn more",
 "Lindungi kerja. Tunjuk identiti.":"Protect your work. Show who you are.",'Dari RM49 · 13" & 14"':'From RM49 · 13" & 14"',"Pilih corak":"Choose pattern",
 "Kalis hentak. Penuh cerita.":"Shockproof. Full of stories.","Dari RM39 · iPhone & Samsung":"From RM39 · iPhone & Samsung",
 "Kecil. Tapi tetap bergaya.":"Small. Still stylish.","Dari RM29 · AirPods 3 & Pro":"From RM29 · AirPods 3 & Pro",
@@ -456,6 +494,9 @@ const EN={
 "Mana satu untuk anda?":"Which one is for you?","Pelajar IPT dapat diskaun 10% dengan kad matrik. Penghantaran percuma seluruh Malaysia untuk pesanan melebihi RM80.":"University students get 10% off with a student card. Free delivery across Malaysia on orders over RM80.",
 '13" / 14" · neoprena berlapis':'13" / 14" · padded neoprene',"Jimat RM18 · corak sepadan":"Save RM18 · matching pattern",
 "Kata mereka.":"What they say.",
+"iPad & Lagi":"iPad & More","Lagi untuk setup anda.":"More for your setup.","Dari meja belajar ke pergelangan tangan. Satu corak batik untuk semua gajet anda.":"From your study desk to your wrist. One batik pattern for every gadget you own.",
+"Baharu":"New","Folio magnetik untuk iPad & iPad Air":"Magnetic folio for iPad & iPad Air","Apple Watch & Galaxy Watch, 20/22mm":"Apple Watch & Galaxy Watch, 20/22mm",
+"Alas meja & mouse pad besar 80×30cm":"Large desk & mouse mat, 80×30cm","Simpan charger, kabel & power bank":"Holds your charger, cables & power bank",
 "“Bawa laptop masuk kelas, semua orang tanya beli mana. Bangga pakai produk tempatan.”":"“Brought my laptop to class and everyone asked where I got it. Proud to use a local product.”",
 "“Tak sangka batik boleh nampak se-modern ni. Case dia tebal, jatuh pun okay.”":"“Never thought batik could look this modern. The case is thick, it survived a drop.”",
 "“Beli Set Lab untuk hadiah raya adik. Corak sama semua, cantik gila.”":"“Bought the Set Lab as a Raya gift for my sister. Everything matches, so pretty.”",
@@ -477,7 +518,6 @@ function setLang(l){
   LANG=l;document.documentElement.lang=l==="en"?"en":"ms";document.body.classList.toggle("en",l==="en");
   TXT.forEach(([n,bm,en])=>n.nodeValue=l==="en"?en:bm);
   document.getElementById("cuName").placeholder=l==="en"?"e.g. AINA":"cth. AINA";
-  document.title=l==="en"?"BatikLab — Tradition At Your Fingertips":"BatikLab — Tradisi Di Hujung Jari";
   document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
   setMotif(curMotif);renderCu();
   try{localStorage.setItem("bl-lang",l)}catch(e){}
