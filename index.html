@@ -1,37 +1,37 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BatikLab</title>
-<meta name="description" content="Corak batik yang dilukis dengan canting, pada aksesori gajet harian. Laptop sleeve, phone case, AirPods case dan banyak lagi.">
+<meta name="description" content="Batik patterns drawn with a canting, printed on gadget accessories you use every day: laptop sleeves, phone cases, tech pouches and more.">
 <meta name="theme-color" content="#0b1430">
 <meta property="og:title" content="BatikLab">
-<meta property="og:description" content="Tradisi di hujung jari. Corak batik yang dilukis dengan canting, pada gajet yang anda bawa setiap hari.">
+<meta property="og:description" content="Tradition at your fingertips. Batik patterns drawn with a canting, on the gadgets you carry every day.">
 <meta property="og:image" content="media/img/set-lab-1200.webp">
 <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=8">
-<script>document.documentElement.classList.add("js")</script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=11">
+<script>(function(d){d.classList.add("js");try{if(JSON.parse(localStorage.getItem("bl-lang"))==="bm"){d.lang="ms";d.classList.add("lang-wait");setTimeout(function(){d.classList.remove("lang-wait")},2500)}}catch(e){}})(document.documentElement)</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
-<a class="skip" href="#koleksi" data-en="Skip to the collection">Langkau ke koleksi</a>
+<a class="skip" href="#koleksi" data-bm="Langkau ke koleksi">Skip to the collection</a>
 
 <header class="nav" id="nav">
   <div class="nav-in">
     <a href="#top" class="brand" aria-label="BatikLab"><img src="media/favicon.svg" alt="" width="28" height="28"><span>BatikLab</span></a>
     <div class="nav-r">
-      <div class="lang" id="lang" role="group" aria-label="Bahasa / Language">
-        <button type="button" data-l="bm" class="on" aria-pressed="true">BM</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+      <div class="lang" id="lang" role="group" aria-label="Language / Bahasa">
+        <button type="button" data-l="en" class="on" aria-pressed="true" lang="en">EN</button><button type="button" data-l="bm" aria-pressed="false" lang="ms">BM</button>
       </div>
-      <button type="button" class="bag-btn" id="bagBtn" aria-label="Buka beg" data-en-label="Open bag">
+      <button type="button" class="bag-btn" id="bagBtn" aria-label="Open bag" data-bm-label="Buka beg">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
         <span class="bag-count" id="bagCount" hidden>0</span>
       </button>
-      <a href="#reka" class="nav-cta" data-en="Design">Reka</a>
+      <a href="#reka" class="nav-cta" data-bm="Reka">Design</a>
     </div>
   </div>
 </header>
@@ -42,11 +42,11 @@
 <section class="hero-band" aria-labelledby="heroTitle">
 <div class="hero">
   <div class="hero-copy">
-    <h1 class="hero-title" id="heroTitle" data-en="Tradition at your fingertips.">Tradisi di hujung jari.</h1>
-    <p class="hero-sub" data-en="Batik patterns drawn with a canting, on the gadgets you carry every day.">Corak batik yang dilukis dengan canting, pada gajet yang anda bawa setiap hari.</p>
+    <h1 class="hero-title" id="heroTitle" data-bm="Tradisi di hujung jari.">Tradition at your fingertips.</h1>
+    <p class="hero-sub" data-bm="Corak batik yang dilukis dengan canting, pada gajet yang anda bawa setiap hari.">Batik patterns drawn with a canting, on the gadgets you carry every day.</p>
     <div class="ctas">
-      <a href="#koleksi" class="btn btn-gold" data-en="See the collection">Lihat koleksi</a>
-      <a href="#reka" class="btn btn-line" data-en="Design your own">Reka sendiri</a>
+      <a href="#koleksi" class="btn btn-gold" data-bm="Lihat koleksi">See the collection</a>
+      <a href="#reka" class="btn btn-line" data-bm="Reka sendiri">Design your own</a>
     </div>
   </div>
   <div class="hero-visual">
@@ -57,16 +57,16 @@
       <path class="wax-line wax-stamen" pathLength="1" d="M300 300 C330 260 370 190 420 110"/>
       <circle class="wax-dot" cx="420.0" cy="110.0" r="3.2"/><circle class="wax-dot" cx="406.0" cy="104.0" r="3.2"/><circle class="wax-dot" cx="430.0" cy="96.0" r="3.2"/><circle class="wax-dot" cx="416.0" cy="90.0" r="3.2"/><circle class="wax-dot" cx="436.0" cy="112.0" r="3.2"/><circle class="wax-dot" cx="424.0" cy="118.0" r="3.2"/>
     </svg>
-    <model-viewer id="heroMv" class="hero-mv" src="media/models/phone.glb" alt="Phone case BatikLab bercorak batik, boleh dipusing" data-en-alt="BatikLab phone case with a batik pattern, drag to rotate"
+    <model-viewer id="heroMv" class="hero-mv" src="media/models/phone.glb" alt="BatikLab phone case with a batik pattern, drag to rotate" data-bm-alt="Phone case BatikLab bercorak batik, boleh dipusing"
       camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none"
       auto-rotate auto-rotate-delay="0" rotation-per-second="16deg"
       camera-orbit="28deg 82deg 112%" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 120deg auto" field-of-view="26deg"
       environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" loading="eager"></model-viewer>
   </div>
   <div class="hero-pick">
-    <div class="swatches" id="heroSwatches" role="radiogroup" aria-label="Corak" data-en-label="Pattern"></div>
+    <div class="swatches" id="heroSwatches" role="radiogroup" aria-label="Pattern" data-bm-label="Corak"></div>
     <p class="hint" id="heroPatName" aria-live="polite"></p>
-    <p class="hint hint-drag" data-en="Drag to rotate">Seret untuk pusing</p>
+    <p class="hint hint-drag" data-bm="Seret untuk pusing">Drag to rotate</p>
   </div>
   </div>
 </div>
@@ -74,11 +74,11 @@
 
 <!-- FILM -->
 <section class="film" id="filem" aria-labelledby="filmTitle">
-  <h2 class="film-title" id="filmTitle" data-en="From canting to gadget.">Dari canting ke gajet.</h2>
+  <h2 class="film-title" id="filmTitle" data-bm="Dari canting ke gajet.">From canting to gadget.</h2>
   <div class="film-track" id="filmTrack">
     <div class="film-frame" id="filmFrame">
-      <video id="film" src="media/film.mp4" poster="media/film-poster.webp" muted loop playsinline preload="metadata" aria-label="Filem BatikLab: lilin panas dilukis dengan canting, kain batik dijemur, dan produk BatikLab" data-en-label="BatikLab film: hot wax drawn with a canting, batik cloth drying, and BatikLab products"></video>
-      <button type="button" class="film-sound" id="filmSound" aria-label="Hidupkan bunyi" data-en-label="Turn sound on" aria-pressed="false">
+      <video id="film" src="media/film.mp4" poster="media/film-poster.webp" muted loop playsinline preload="metadata" aria-label="BatikLab film: hot wax drawn with a canting, batik cloth drying, and BatikLab products" data-bm-label="Filem BatikLab: lilin panas dilukis dengan canting, kain batik dijemur, dan produk BatikLab"></video>
+      <button type="button" class="film-sound" id="filmSound" aria-label="Turn sound on" data-bm-label="Hidupkan bunyi" aria-pressed="false">
         <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
         <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
       </button>
@@ -90,8 +90,8 @@
 <section class="light koleksi" id="koleksi" aria-labelledby="koleksiTitle">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="koleksiTitle" data-en="The collection.">Koleksi.</h2>
-      <p class="lead" data-en="Seven products, four patterns. Students get 10% off.">Tujuh produk, empat corak. Pelajar dapat diskaun 10%.</p>
+      <h2 id="koleksiTitle" data-bm="Koleksi.">The collection.</h2>
+      <p class="lead" data-bm="Tujuh produk, empat corak. Pelajar dapat diskaun 10%.">Seven products, four patterns. Students get 10% off.</p>
     </div>
     <ul class="grid" id="grid"></ul>
   </div>
@@ -100,13 +100,18 @@
 <!-- SET LAB -->
 <section class="setlab" id="set" aria-labelledby="setTitle">
   <picture class="set-img">
-    <img src="media/img/set-lab-1200.webp" srcset="media/img/set-lab-1200.webp 1200w, media/img/set-lab-2400.webp 2400w" sizes="100vw" alt="Laptop sleeve, phone case dan AirPods case bercorak Indigo Klasik di atas batu, dengan sebatang canting tembaga" data-en-alt="Laptop sleeve, phone case and AirPods case in Classic Indigo on a stone plinth, with a brass canting" loading="lazy" width="2400" height="1350">
+    <img id="setImg" src="media/img/set-lab-1200.webp" srcset="media/img/set-lab-1200.webp 1200w, media/img/set-lab-2400.webp 2400w" sizes="100vw" alt="Laptop sleeve, phone case and AirPods case in Classic Indigo on a stone plinth, with a brass canting" data-bm-alt="Laptop sleeve, phone case dan AirPods case bercorak Indigo Klasik di atas batu, dengan sebatang canting tembaga" loading="lazy" width="2400" height="1350">
   </picture>
   <div class="set-copy">
     <h2 id="setTitle">Set Lab 3-in-1.</h2>
-    <p data-en="A laptop sleeve, phone case and AirPods case in one matching pattern.">Laptop sleeve, phone case dan AirPods case dalam satu corak yang sepadan.</p>
-    <p class="set-price"><span class="price">RM99</span> <s>RM117</s> <span class="save" data-en="Save RM18">Jimat RM18</span></p>
-    <button type="button" class="btn btn-gold" id="openSet" data-en="Choose your set">Pilih set anda</button>
+    <p data-bm="Laptop sleeve dan phone case, serta satu lagi produk pilihan anda. Ketiga-tiganya dalam corak yang sama.">A laptop sleeve and a phone case, plus one more piece you choose. All three come in the same pattern.</p>
+    <div class="set-pick">
+      <p class="set-pick-l" id="setThirdL" data-bm="Produk ketiga anda">Your third piece</p>
+      <div class="chips" id="setThird" role="radiogroup" aria-labelledby="setThirdL"></div>
+    </div>
+    <p class="set-price" aria-live="polite"><span class="price" id="setPrice"></span> <s id="setWas"></s> <span class="save" id="setSave"></span></p>
+    <button type="button" class="btn btn-gold" id="openSet" data-bm="Pilih set anda">Choose your set</button>
+    <p class="set-rule" data-bm="Harga set ialah 15% kurang daripada jumlah harga tiga produk itu, dibundarkan ke bawah kepada ringgit terdekat.">The set costs 15% less than the three pieces bought separately, rounded down to the nearest ringgit.</p>
   </div>
 </section>
 
@@ -114,33 +119,46 @@
 <section class="light reka" id="reka" aria-labelledby="rekaTitle">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="rekaTitle" data-en="Design your own.">Reka sendiri.</h2>
-      <p class="lead" data-en="Start from one of our patterns or pick your own colours, then add a name. A batik maker will draw the final piece by hand.">Mula dengan corak kami atau pilih warna sendiri, kemudian tambah nama. Pembatik akan melukis versi akhir dengan tangan.</p>
+      <h2 id="rekaTitle" data-bm="Reka sendiri.">Design your own.</h2>
+      <p class="lead" data-bm="Mula dengan corak kami atau pilih warna sendiri, kemudian tambah nama. Pembatik akan melukis versi akhir dengan tangan.">Start from one of our patterns or pick your own colours, then add a name. A batik maker will draw the final piece by hand.</p>
     </div>
     <div class="studio">
       <div class="studio-prev">
-        <div class="sp"><div id="cuMain" class="mock laptop"><div class="tag" id="cuTag"></div></div></div>
-        <div class="seg" id="cuProd" role="radiogroup" aria-label="Produk" data-en-label="Product">
-          <button type="button" class="on" data-p="laptop">Laptop</button><button type="button" data-p="phone">Phone</button><button type="button" data-p="pods">AirPods</button><button type="button" data-p="ipad">iPad</button><button type="button" data-p="strap">Watch</button><button type="button" data-p="mat">Desk Mat</button><button type="button" data-p="pouch">Pouch</button>
+        <div class="stage" id="cuStage">
+          <div class="sp"><div id="cuMain" class="mock laptop"><div class="foil" id="cuFoil" aria-hidden="true"></div></div></div>
         </div>
+        <p class="prev-cap" aria-live="polite"><b id="cuProdName">Laptop Sleeve</b><span id="cuPatName"></span></p>
       </div>
-      <div class="studio-ctl">
-        <div class="ctl"><p class="ctl-label" data-en="Pattern">Corak</p><div class="presets" id="presets"></div></div>
-        <div class="ctl"><p class="ctl-label" data-en="Or pick your own colours">Atau pilih warna sendiri</p>
+      <ol class="steps">
+        <li class="step">
+          <h3 class="step-h" id="stepProd"><span class="num">1</span><span data-bm="Produk">Product</span></h3>
+          <div class="prod-pick" id="cuProd" role="radiogroup" aria-labelledby="stepProd"></div>
+        </li>
+        <li class="step">
+          <h3 class="step-h"><span class="num">2</span><span data-bm="Corak">Pattern</span></h3>
+          <div class="presets" id="presets"></div>
+          <div class="ctl"><label class="ctl-label row" for="cuScale"><span data-bm="Saiz motif">Motif size</span><span id="scV" class="mute"></span></label><input type="range" id="cuScale" min="70" max="260" value="150"></div>
+        </li>
+        <li class="step">
+          <h3 class="step-h"><span class="num">3</span><span data-bm="Warna">Colours</span></h3>
+          <p class="step-sub" data-bm="Atau pilih warna sendiri">Or pick your own colours</p>
           <div class="colors">
-            <span data-en="Background">Latar</span><div class="dots" data-k="bg"></div>
-            <span data-en="Flowers">Bunga</span><div class="dots" data-k="petal"></div>
-            <span data-en="Leaves">Daun</span><div class="dots" data-k="leaf"></div>
-            <span data-en="Lines">Garisan</span><div class="dots" data-k="line"></div>
+            <span data-bm="Latar">Background</span><div class="dots" data-k="bg"></div>
+            <span data-bm="Bunga">Flowers</span><div class="dots" data-k="petal"></div>
+            <span data-bm="Daun">Leaves</span><div class="dots" data-k="leaf"></div>
+            <span data-bm="Garisan">Lines</span><div class="dots" data-k="line"></div>
           </div>
-        </div>
-        <div class="ctl"><label class="ctl-label row" for="cuScale"><span data-en="Motif size">Saiz motif</span><span id="scV" class="mute"></span></label><input type="range" id="cuScale" min="70" max="260" value="150"></div>
-        <div class="ctl"><label class="ctl-label" for="cuName" data-en="Name on the piece (optional)">Nama pada produk (pilihan)</label><input type="text" id="cuName" maxlength="14" placeholder="AINA" autocomplete="off"></div>
-        <div class="total">
-          <div><small data-en="Your price">Harga anda</small><b id="cuPrice">RM64</b></div>
-          <button type="button" class="btn btn-ink" id="cuAdd" data-en="Add to bag">Tambah ke beg</button>
-        </div>
-        <p class="fine" data-en="Custom pieces cost RM15 more and take 7 working days.">Produk custom tambah RM15 dan siap dalam 7 hari bekerja.</p>
+        </li>
+        <li class="step">
+          <h3 class="step-h"><label for="cuName"><span class="num">4</span><span data-bm="Nama pada produk">Name on the piece</span> <span class="opt" data-bm="(pilihan)">(optional)</span></label></h3>
+          <input type="text" id="cuName" maxlength="14" placeholder="AINA" autocomplete="off" spellcheck="false" aria-describedby="cuNameHint">
+          <p class="step-sub" id="cuNameHint" data-bm="Sehingga 14 huruf, dicop dengan kerajang emas.">Up to 14 letters, stamped in gold foil.</p>
+        </li>
+      </ol>
+      <div class="buybar" id="cuBar">
+        <div class="buy-p"><small data-bm="Harga anda">Your price</small><b id="cuPrice">RM64</b><span class="buy-x" id="cuBreak"></span></div>
+        <button type="button" class="btn btn-ink" id="cuAdd" data-bm="Tambah ke beg">Add to bag</button>
+        <p class="fine" data-bm="Produk custom tambah RM15 dan siap dalam 7 hari bekerja.">Custom pieces cost RM15 more and take 7 working days.</p>
       </div>
     </div>
   </div>
@@ -150,78 +168,78 @@
 <section class="cerita" id="cerita" aria-labelledby="ceritaTitle">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="ceritaTitle" data-en="Every pattern starts with hot wax.">Setiap corak bermula dengan lilin panas.</h2>
-      <p class="lead" data-en="Hand-drawn batik is made with a canting, a small brass tool that lets melted wax flow onto cloth.">Batik lukis dibuat dengan canting, alat tembaga kecil yang mengalirkan lilin cair ke atas kain.</p>
+      <h2 id="ceritaTitle" data-bm="Setiap corak bermula dengan lilin panas.">Every pattern starts with hot wax.</h2>
+      <p class="lead" data-bm="Batik lukis dibuat dengan canting, alat tembaga kecil yang mengalirkan lilin cair ke atas kain.">Hand-drawn batik is made with a canting, a small brass tool that lets melted wax flow onto cloth.</p>
     </div>
 
     <div class="proses">
       <figure class="proses-img">
-        <img src="media/img/canting-1600.webp" srcset="media/img/canting-800.webp 800w, media/img/canting-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="Canting tembaga di atas kain kapas putih, dengan garisan lilin membentuk kelopak bunga raya" data-en-alt="A brass canting on white cotton, with a line of wax tracing a hibiscus petal" loading="lazy" width="1600" height="900">
+        <img src="media/img/canting-1600.webp" srcset="media/img/canting-800.webp 800w, media/img/canting-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="A brass canting on white cotton, with a line of wax tracing a hibiscus petal" data-bm-alt="Canting tembaga di atas kain kapas putih, dengan garisan lilin membentuk kelopak bunga raya" loading="lazy" width="1600" height="900">
       </figure>
       <ol class="langkah">
-        <li><h3 data-en="Sketch">Lakar</h3><p data-en="The maker sketches the pattern in pencil on white cloth, usually cotton or silk.">Pembatik melakar corak dengan pensel pada kain putih, biasanya kapas atau sutera.</p></li>
-        <li><h3 data-en="Canting">Canting</h3><p data-en="Hot wax traces the pencil lines. The waxed areas stay white after the cloth is dyed.">Garisan pensel diikut dengan lilin panas. Bahagian berlilin kekal putih selepas kain diwarna.</p></li>
-        <li><h3 data-en="Colour">Warna</h3><p data-en="The cloth is dipped, or colour is brushed between the wax lines. Brushing it on is called colet.">Kain dicelup, atau warna disapu dengan berus di antara garisan lilin. Cara sapu ini dipanggil colet.</p></li>
-        <li><h3 data-en="Boil">Rebus</h3><p data-en="Boiling takes the wax off. The steps can repeat for each new colour.">Kain direbus untuk menanggalkan lilin. Langkah ini boleh diulang untuk setiap warna baharu.</p></li>
-        <li><h3 data-en="Dry">Jemur</h3><p data-en="The cloth dries in the sun. Some makers stop work during the November to December monsoon.">Kain dijemur di bawah matahari. Ada pembatik berhenti seketika pada musim tengkujuh November hingga Disember.</p></li>
+        <li><h3 data-bm="Lakar">Sketch</h3><p data-bm="Pembatik melakar corak dengan pensel pada kain putih, biasanya kapas atau sutera.">The maker sketches the pattern in pencil on white cloth, usually cotton or silk.</p></li>
+        <li><h3 data-bm="Canting">Canting</h3><p data-bm="Garisan pensel diikut dengan lilin panas. Bahagian berlilin kekal putih selepas kain diwarna.">Hot wax traces the pencil lines. The waxed areas stay white after the cloth is dyed.</p></li>
+        <li><h3 data-bm="Warna">Colour</h3><p data-bm="Kain dicelup, atau warna disapu dengan berus di antara garisan lilin. Cara sapu ini dipanggil colet.">The cloth is dipped, or colour is brushed between the wax lines. Brushing it on is called colet.</p></li>
+        <li><h3 data-bm="Rebus">Boil</h3><p data-bm="Kain direbus untuk menanggalkan lilin. Langkah ini boleh diulang untuk setiap warna baharu.">Boiling takes the wax off. The steps can repeat for each new colour.</p></li>
+        <li><h3 data-bm="Jemur">Dry</h3><p data-bm="Kain dijemur di bawah matahari. Ada pembatik berhenti seketika pada musim tengkujuh November hingga Disember.">The cloth dries in the sun. Some makers stop work during the November to December monsoon.</p></li>
       </ol>
     </div>
-    <p class="proses-note" data-en="At BatikLab, we scan the finished drawing and print it on your gadget.">Di BatikLab, kami imbas lukisan yang siap dan cetak pada gajet anda.</p>
+    <p class="proses-note" data-bm="Di BatikLab, kami imbas lukisan yang siap dan cetak pada gajet anda.">At BatikLab, we scan the finished drawing and print it on your gadget.</p>
 
     <div class="angka" aria-labelledby="angkaTitle">
-      <h3 class="sub-title" id="angkaTitle" data-en="Malaysian batik today.">Batik Malaysia hari ini.</h3>
+      <h3 class="sub-title" id="angkaTitle" data-bm="Batik Malaysia hari ini.">Malaysian batik today.</h3>
       <dl class="facts">
         <div class="fact">
-          <dt>RM100.4 <span data-en="million">juta</span></dt>
-          <dd><p data-en="Malaysian batik sales in 2023, up from RM83.3 million in 2022.">Jualan batik Malaysia pada 2023, naik daripada RM83.3 juta pada 2022.</p>
-          <a class="src" href="https://www.thestar.com.my/news/nation/2024/05/24/thursday-batik-directive-for-civil-servants-helps-boost-local-industry" target="_blank" rel="noopener" data-en="Source: Kraftangan Malaysia, quoted in The Star, May 2024">Sumber: Kraftangan Malaysia, dipetik dalam The Star, Mei 2024</a></dd>
+          <dt>RM100.4 <span data-bm="juta">million</span></dt>
+          <dd><p data-bm="Jualan batik Malaysia pada 2023, naik daripada RM83.3 juta pada 2022.">Malaysian batik sales in 2023, up from RM83.3 million in 2022.</p>
+          <a class="src" href="https://www.thestar.com.my/news/nation/2024/05/24/thursday-batik-directive-for-civil-servants-helps-boost-local-industry" target="_blank" rel="noopener" data-bm="Sumber: Kraftangan Malaysia, dipetik dalam The Star, Mei 2024">Source: Kraftangan Malaysia, quoted in The Star, May 2024</a></dd>
         </div>
         <div class="fact">
-          <dt>340 <span data-en="and">dan</span> 138</dt>
-          <dd><p data-en="Registered batik entrepreneurs in Kelantan and Terengganu in 2022, the two highest of any state.">Usahawan batik berdaftar di Kelantan dan Terengganu pada 2022, dua jumlah tertinggi antara semua negeri.</p>
-          <a class="src" href="https://archive.data.gov.my/data/dataset/bilangan-usahawan-batik-mengikut-negeri-2016-2020" target="_blank" rel="noopener" data-en="Source: Kraftangan Malaysia, data.gov.my (data up to August 2022)">Sumber: Kraftangan Malaysia, data.gov.my (data hingga Ogos 2022)</a></dd>
+          <dt>340 <span data-bm="dan">and</span> 138</dt>
+          <dd><p data-bm="Usahawan batik berdaftar di Kelantan dan Terengganu pada 2022, dua jumlah tertinggi antara semua negeri.">Registered batik entrepreneurs in Kelantan and Terengganu in 2022, the two highest of any state.</p>
+          <a class="src" href="https://archive.data.gov.my/data/dataset/bilangan-usahawan-batik-mengikut-negeri-2016-2020" target="_blank" rel="noopener" data-bm="Sumber: Kraftangan Malaysia, data.gov.my (data hingga Ogos 2022)">Source: Kraftangan Malaysia, data.gov.my (data up to August 2022)</a></dd>
         </div>
         <div class="fact">
           <dt>728</dt>
-          <dd><p data-en="Registered batik artisans still active in May 2026. Another 160 had stopped.">Artisan batik berdaftar yang masih aktif pada Mei 2026. Seramai 160 lagi sudah tidak aktif.</p>
-          <a class="src" href="https://www.thestar.com.my/news/nation/2026/07/27/the-price-of-craftsmanship" target="_blank" rel="noopener" data-en="Source: Kraftangan Malaysia, quoted in The Star, July 2026">Sumber: Kraftangan Malaysia, dipetik dalam The Star, Julai 2026</a></dd>
+          <dd><p data-bm="Artisan batik berdaftar yang masih aktif pada Mei 2026. Seramai 160 lagi sudah tidak aktif.">Registered batik artisans still active in May 2026. Another 160 had stopped.</p>
+          <a class="src" href="https://www.thestar.com.my/news/nation/2026/07/27/the-price-of-craftsmanship" target="_blank" rel="noopener" data-bm="Sumber: Kraftangan Malaysia, dipetik dalam The Star, Julai 2026">Source: Kraftangan Malaysia, quoted in The Star, July 2026</a></dd>
         </div>
         <div class="fact">
-          <dt>1 <span data-en="to">hingga</span> 3 <span data-en="days">hari</span></dt>
-          <dd><p data-en="The time it takes to finish one piece of batik, depending on the technique.">Masa untuk menyiapkan sehelai batik, bergantung pada teknik dan jenisnya.</p>
-          <a class="src" href="https://www.utusan.com.my/gaya/2023/11/batik-alternatif-saingi-tradisi" target="_blank" rel="noopener" data-en="Source: Utusan Malaysia, November 2023">Sumber: Utusan Malaysia, November 2023</a></dd>
+          <dt>1 <span data-bm="hingga">to</span> 3 <span data-bm="hari">days</span></dt>
+          <dd><p data-bm="Masa untuk menyiapkan sehelai batik, bergantung pada teknik dan jenisnya.">The time it takes to finish one piece of batik, depending on the technique.</p>
+          <a class="src" href="https://www.utusan.com.my/gaya/2023/11/batik-alternatif-saingi-tradisi" target="_blank" rel="noopener" data-bm="Sumber: Utusan Malaysia, November 2023">Source: Utusan Malaysia, November 2023</a></dd>
         </div>
       </dl>
     </div>
 
     <div class="jujur">
       <div>
-        <h3 class="sub-title" data-en="What you are buying.">Apa yang anda beli.</h3>
-        <p data-en="Real batik is cloth dyed with wax resist. BatikLab products are prints: a batik maker draws the pattern with a canting, then we scan the drawing and print it on cases, sleeves and straps. Every tag will say it is printed from an original drawing.">Batik sebenar ialah kain yang diwarna dengan teknik lilin. Produk BatikLab pula ialah cetakan: pembatik melukis corak dengan canting, kemudian kami imbas lukisan itu dan cetak pada sarung, sleeve dan tali. Setiap tag akan menulis bahawa ia dicetak daripada lukisan asal.</p>
+        <h3 class="sub-title" data-bm="Apa yang anda beli.">What you are buying.</h3>
+        <p data-bm="Batik sebenar ialah kain yang diwarna dengan teknik lilin. Produk BatikLab pula ialah cetakan: pembatik melukis corak dengan canting, kemudian kami imbas lukisan itu dan cetak pada sarung, sleeve dan tali. Setiap tag akan menulis bahawa ia dicetak daripada lukisan asal.">Real batik is cloth dyed with wax resist. BatikLab products are prints: a batik maker draws the pattern with a canting, then we scan the drawing and print it on cases, sleeves and straps. Every tag will say it is printed from an original drawing.</p>
       </div>
       <div>
-        <h3 class="sub-title" data-en="How to tell real batik cloth.">Cara kenal kain batik sebenar.</h3>
+        <h3 class="sub-title" data-bm="Cara kenal kain batik sebenar.">How to tell real batik cloth.</h3>
         <blockquote>
-          <p data-en="&ldquo;In the case of authentic batik, the patterns are visible on both sides whereas the fake version only has prints on one side.&rdquo;">&ldquo;Pada batik tulen, corak kelihatan pada kedua-dua belah kain, manakala versi tiruan hanya bercetak pada satu sisi.&rdquo;</p>
-          <footer><a class="src" href="https://www.nst.com.my/amp/news/nation/2023/09/955116/great-batik-fraud" target="_blank" rel="noopener" data-en="Kraftangan Malaysia, in the New Straits Times, September 2023">Kraftangan Malaysia, dalam New Straits Times, September 2023 (terjemahan kami)</a></footer>
+          <p data-bm="&ldquo;Pada batik tulen, corak kelihatan pada kedua-dua belah kain, manakala versi tiruan hanya bercetak pada satu sisi.&rdquo;">&ldquo;In the case of authentic batik, the patterns are visible on both sides whereas the fake version only has prints on one side.&rdquo;</p>
+          <footer><a class="src" href="https://www.nst.com.my/amp/news/nation/2023/09/955116/great-batik-fraud" target="_blank" rel="noopener" data-bm="Kraftangan Malaysia, dalam New Straits Times, September 2023 (terjemahan kami)">Kraftangan Malaysia, in the New Straits Times, September 2023</a></footer>
         </blockquote>
-        <p class="mute-p" data-en="Hand-drawn lines are rarely perfectly even, and Malaysian batik makers usually work on cotton or silk.">Garisan lukisan tangan jarang sekata sepenuhnya, dan pembatik Malaysia biasanya menggunakan kain kapas atau sutera.</p>
+        <p class="mute-p" data-bm="Garisan lukisan tangan jarang sekata sepenuhnya, dan pembatik Malaysia biasanya menggunakan kain kapas atau sutera.">Hand-drawn lines are rarely perfectly even, and Malaysian batik makers usually work on cotton or silk.</p>
       </div>
     </div>
 
     <div class="pelan" aria-labelledby="pelanTitle">
       <figure class="pelan-img">
-        <img src="media/img/jemur-1600.webp" srcset="media/img/jemur-800.webp 800w, media/img/jemur-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" alt="Kain batik biru, merah dan hijau dijemur pada buluh di halaman bengkel" data-en-alt="Navy, red and green batik cloth drying on bamboo poles in a workshop courtyard" loading="lazy" width="1600" height="900">
+        <img src="media/img/jemur-1600.webp" srcset="media/img/jemur-800.webp 800w, media/img/jemur-1600.webp 1600w" sizes="(min-width: 900px) 45vw, 100vw" alt="Navy, red and green batik cloth drying on bamboo poles in a workshop courtyard" data-bm-alt="Kain batik biru, merah dan hijau dijemur pada buluh di halaman bengkel" loading="lazy" width="1600" height="900">
       </figure>
       <div>
-        <h3 class="sub-title" id="pelanTitle" data-en="Our plan with batik makers.">Pelan kami bersama pembatik.</h3>
-        <p class="mute-p" data-en="This is how we plan to work with batik makers in Kelantan and Terengganu.">Ini cara kami merancang untuk bekerja dengan pembatik di Kelantan dan Terengganu.</p>
+        <h3 class="sub-title" id="pelanTitle" data-bm="Pelan kami bersama pembatik.">Our plan with batik makers.</h3>
+        <p class="mute-p" data-bm="Ini cara kami merancang untuk bekerja dengan pembatik di Kelantan dan Terengganu.">This is how we plan to work with batik makers in Kelantan and Terengganu.</p>
         <ol class="plan-steps">
-          <li><h4 data-en="Meet makers through official channels">Bertemu pembatik melalui saluran rasmi</h4><p data-en="We plan to contact the Kraftangan Malaysia branches in Kelantan and Terengganu and the Institut Kraf Negara, and start with two or three registered batik makers.">Kami merancang untuk menghubungi cawangan Kraftangan Malaysia di Kelantan dan Terengganu serta Institut Kraf Negara, dan bermula dengan dua atau tiga pembatik berdaftar.</p></li>
-          <li><h4 data-en="Put it in writing">Perjanjian bertulis</h4><p data-en="The maker keeps ownership of the drawing. BatikLab only gets a licence to print it on named products, and the maker approves the print colours before production.">Pembatik kekal pemilik lukisan. BatikLab hanya mendapat lesen untuk mencetaknya pada produk tertentu, dan pembatik meluluskan warna cetakan sebelum pengeluaran.</p></li>
-          <li><h4 data-en="RM5 from every sale">RM5 daripada setiap jualan</h4><p data-en="RM5 from every product sold will go to the maker who drew its pattern, paid each quarter with a sales statement. We will publish the units sold and the amount paid to each maker.">RM5 daripada setiap produk yang terjual akan dibayar kepada pembatik yang melukis coraknya, setiap suku tahun bersama penyata jualan. Kami akan terbitkan jumlah unit terjual dan bayaran kepada setiap pembatik.</p></li>
-          <li><h4 data-en="A name tag and QR code">Tag nama dan kod QR</h4><p data-en="Each product will carry a tag with the maker's name and district. Its QR code will open a profile the maker has agreed to.">Setiap produk akan ada tag dengan nama dan daerah pembatik. Kod QR padanya akan membuka profil yang dipersetujui oleh pembatik sendiri.</p></li>
-          <li><h4 data-en="Real batik cloth, later">Kain batik sebenar, kemudian</h4><p data-en="Later we want to add sleeves and pouches with a panel of real hand-drawn batik cloth, bought at the maker's price.">Kemudian, kami mahu menambah sleeve dan pouch dengan panel kain batik lukis sebenar, dibeli pada harga pembatik.</p></li>
+          <li><h4 data-bm="Bertemu pembatik melalui saluran rasmi">Meet makers through official channels</h4><p data-bm="Kami merancang untuk menghubungi cawangan Kraftangan Malaysia di Kelantan dan Terengganu serta Institut Kraf Negara, dan bermula dengan dua atau tiga pembatik berdaftar.">We plan to contact the Kraftangan Malaysia branches in Kelantan and Terengganu and the Institut Kraf Negara, and start with two or three registered batik makers.</p></li>
+          <li><h4 data-bm="Perjanjian bertulis">Put it in writing</h4><p data-bm="Pembatik kekal pemilik lukisan. BatikLab hanya mendapat lesen untuk mencetaknya pada produk tertentu, dan pembatik meluluskan warna cetakan sebelum pengeluaran.">The maker keeps ownership of the drawing. BatikLab only gets a licence to print it on named products, and the maker approves the print colours before production.</p></li>
+          <li><h4 data-bm="RM5 daripada setiap jualan">RM5 from every sale</h4><p data-bm="RM5 daripada setiap produk yang terjual akan dibayar kepada pembatik yang melukis coraknya, setiap suku tahun bersama penyata jualan. Kami akan terbitkan jumlah unit terjual dan bayaran kepada setiap pembatik.">RM5 from every product sold will go to the maker who drew its pattern, paid each quarter with a sales statement. We will publish the units sold and the amount paid to each maker.</p></li>
+          <li><h4 data-bm="Tag nama dan kod QR">A name tag and QR code</h4><p data-bm="Setiap produk akan ada tag dengan nama dan daerah pembatik. Kod QR padanya akan membuka profil yang dipersetujui oleh pembatik sendiri.">Each product will carry a tag with the maker's name and district. Its QR code will open a profile the maker has agreed to.</p></li>
+          <li><h4 data-bm="Kain batik sebenar, kemudian">Real batik cloth, later</h4><p data-bm="Kemudian, kami mahu menambah sleeve dan pouch dengan panel kain batik lukis sebenar, dibeli pada harga pembatik.">Later we want to add sleeves and pouches with a panel of real hand-drawn batik cloth, bought at the maker's price.</p></li>
         </ol>
       </div>
     </div>
@@ -231,14 +249,14 @@
 <!-- SOALAN LAZIM -->
 <section class="light faq" id="soalan" aria-labelledby="faqTitle">
   <div class="wrap narrow">
-    <h2 id="faqTitle" data-en="Questions.">Soalan lazim.</h2>
+    <h2 id="faqTitle" data-bm="Soalan lazim.">Questions.</h2>
     <div class="faq-list">
-      <details><summary data-en="Is this real batik?">Adakah ini batik sebenar?</summary><p data-en="The pattern is hand-drawn batik; the product is a print. A batik maker draws the pattern with a canting, and we scan it and print it on materials such as neoprene and TPU. Real batik cloth is in our plan for sleeves and pouches.">Coraknya batik lukis, produknya cetakan. Pembatik melukis corak dengan canting, kemudian kami imbas dan cetak pada bahan seperti neoprena dan TPU. Kain batik sebenar ada dalam pelan kami untuk sleeve dan pouch.</p></details>
-      <details><summary data-en="When will my order arrive?">Bila tempahan saya sampai?</summary><p data-en="Standard pieces ship in 3 to 5 working days. Custom pieces take 7 working days to make before they ship. Shipping is RM8 anywhere in Malaysia and free on orders of RM100 or more.">Produk biasa dihantar dalam 3 hingga 5 hari bekerja. Produk Reka sendiri perlu 7 hari bekerja untuk siap sebelum dihantar. Penghantaran RM8 ke seluruh Malaysia, dan percuma untuk tempahan RM100 ke atas.</p></details>
-      <details><summary data-en="Can I return or exchange?">Boleh pulang atau tukar?</summary><p data-en="Yes, within 14 days of delivery if the piece is unused and in its original packaging. Custom pieces cannot be returned unless they arrive damaged.">Boleh, dalam 14 hari selepas diterima jika produk belum digunakan dan masih dalam bungkusan asal. Produk Reka sendiri tidak boleh dipulangkan kecuali rosak semasa sampai.</p></details>
-      <details><summary data-en="How does the student discount work?">Bagaimana diskaun pelajar berfungsi?</summary><p data-en="Tick &ldquo;I'm a student&rdquo; in your bag to take 10% off. We will ask for a copy of your student card before we confirm the order.">Tanda &ldquo;Saya pelajar&rdquo; dalam beg anda untuk potongan 10%. Kami akan minta salinan kad pelajar anda sebelum tempahan disahkan.</p></details>
-      <details><summary data-en="Where does the RM5 go?">Ke mana RM5 itu pergi?</summary><p data-en="We plan to pay RM5 from every sale to the batik maker who drew that product's pattern. The details are in our plan above.">Kami merancang untuk membayar RM5 daripada setiap jualan kepada pembatik yang melukis corak produk itu. Butirannya ada dalam pelan kami di atas.</p></details>
-      <details><summary data-en="Why is there no payment?">Kenapa tiada bayaran?</summary><p data-en="BatikLab has not started selling yet. Orders on this site are pre-orders saved on your own device, so no payment is taken.">BatikLab belum mula menjual. Tempahan di laman ini ialah pra-tempahan yang disimpan pada peranti anda sendiri, jadi tiada bayaran diambil.</p></details>
+      <details><summary data-bm="Adakah ini batik sebenar?">Is this real batik?</summary><p data-bm="Coraknya batik lukis, produknya cetakan. Pembatik melukis corak dengan canting, kemudian kami imbas dan cetak pada bahan seperti neoprena dan TPU. Kain batik sebenar ada dalam pelan kami untuk sleeve dan pouch.">The pattern is hand-drawn batik; the product is a print. A batik maker draws the pattern with a canting, and we scan it and print it on materials such as neoprene and TPU. Real batik cloth is in our plan for sleeves and pouches.</p></details>
+      <details><summary data-bm="Bila tempahan saya sampai?">When will my order arrive?</summary><p data-bm="Produk biasa dihantar dalam 3 hingga 5 hari bekerja. Produk Reka sendiri perlu 7 hari bekerja untuk siap sebelum dihantar. Penghantaran RM8 ke seluruh Malaysia, dan percuma untuk tempahan RM100 ke atas.">Standard pieces ship in 3 to 5 working days. Custom pieces take 7 working days to make before they ship. Shipping is RM8 anywhere in Malaysia and free on orders of RM100 or more.</p></details>
+      <details><summary data-bm="Boleh pulang atau tukar?">Can I return or exchange?</summary><p data-bm="Boleh, dalam 14 hari selepas diterima jika produk belum digunakan dan masih dalam bungkusan asal. Produk Reka sendiri tidak boleh dipulangkan kecuali rosak semasa sampai.">Yes, within 14 days of delivery if the piece is unused and in its original packaging. Custom pieces cannot be returned unless they arrive damaged.</p></details>
+      <details><summary data-bm="Bagaimana diskaun pelajar berfungsi?">How does the student discount work?</summary><p data-bm="Tanda &ldquo;Saya pelajar&rdquo; dalam beg anda untuk potongan 10%. Kami akan minta salinan kad pelajar anda sebelum tempahan disahkan.">Tick &ldquo;I'm a student&rdquo; in your bag to take 10% off. We will ask for a copy of your student card before we confirm the order.</p></details>
+      <details><summary data-bm="Ke mana RM5 itu pergi?">Where does the RM5 go?</summary><p data-bm="Kami merancang untuk membayar RM5 daripada setiap jualan kepada pembatik yang melukis corak produk itu. Butirannya ada dalam pelan kami di atas.">We plan to pay RM5 from every sale to the batik maker who drew that product's pattern. The details are in our plan above.</p></details>
+      <details><summary data-bm="Kenapa tiada bayaran?">Why is there no payment?</summary><p data-bm="BatikLab belum mula menjual. Tempahan di laman ini ialah pra-tempahan yang disimpan pada peranti anda sendiri, jadi tiada bayaran diambil.">BatikLab has not started selling yet. Orders on this site are pre-orders saved on your own device, so no payment is taken.</p></details>
     </div>
   </div>
 </section>
@@ -250,50 +268,51 @@
     <div class="foot-top">
       <div class="foot-brand">
         <a href="#top" class="brand"><img src="media/favicon.svg" alt="" width="28" height="28"><span>BatikLab</span></a>
-        <p data-en="Tradition at your fingertips.">Tradisi di hujung jari.</p>
+        <p data-bm="Tradisi di hujung jari.">Tradition at your fingertips.</p>
       </div>
-      <nav class="foot-cols" aria-label="Pautan kaki" data-en-label="Footer links">
-        <div><p class="foot-h" data-en="Shop">Kedai</p><a href="#koleksi" data-en="Collection">Koleksi</a><a href="#set">Set Lab</a><a href="#reka" data-en="Design your own">Reka sendiri</a></div>
-        <div><p class="foot-h" data-en="Help">Bantuan</p><button type="button" data-policy="ship" data-en="Shipping">Penghantaran</button><button type="button" data-policy="returns" data-en="Returns">Pemulangan</button><a href="#soalan" data-en="Questions">Soalan lazim</a></div>
-        <div><p class="foot-h" data-en="Policies">Polisi</p><button type="button" data-policy="privacy" data-en="Privacy">Privasi</button><button type="button" data-policy="terms" data-en="Terms">Terma</button><a href="#cerita" data-en="Our plan">Pelan kami</a></div>
+      <nav class="foot-cols" aria-label="Footer links" data-bm-label="Pautan kaki">
+        <div><p class="foot-h" data-bm="Kedai">Shop</p><a href="#koleksi" data-bm="Koleksi">Collection</a><a href="#set">Set Lab</a><a href="#reka" data-bm="Reka sendiri">Design your own</a></div>
+        <div><p class="foot-h" data-bm="Bantuan">Help</p><button type="button" data-policy="ship" data-bm="Penghantaran">Shipping</button><button type="button" data-policy="returns" data-bm="Pemulangan">Returns</button><a href="#soalan" data-bm="Soalan lazim">Questions</a></div>
+        <div><p class="foot-h" data-bm="Polisi">Policies</p><button type="button" data-policy="privacy" data-bm="Privasi">Privacy</button><button type="button" data-policy="terms" data-bm="Terma">Terms</button><a href="#cerita" data-bm="Pelan kami">Our plan</a></div>
       </nav>
     </div>
     <div class="foot-bot">
-      <span data-en="&copy; 2026 BatikLab. Made in Malaysia.">&copy; 2026 BatikLab. Buatan Malaysia.</span>
-      <span data-en="A concept project for Prompt to Profit, FTSM UKM. Pre-orders only, no payment taken.">Projek konsep untuk Prompt to Profit, FTSM UKM. Pra-tempahan sahaja, tiada bayaran diambil.</span>
+      <span data-bm="&copy; 2026 BatikLab. Buatan Malaysia.">&copy; 2026 BatikLab. Made in Malaysia.</span>
+      <span data-bm="Projek konsep untuk Prompt to Profit, FTSM UKM. Pra-tempahan sahaja, tiada bayaran diambil.">A concept project for Prompt to Profit, FTSM UKM. Pre-orders only, no payment taken.</span>
     </div>
   </div>
 </footer>
 
 <!-- QUICK VIEW -->
 <dialog class="qv" id="qv" aria-labelledby="qvName">
-  <button type="button" class="x" data-close aria-label="Tutup" data-en-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="x" data-close aria-label="Close" data-bm-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="qv-grid">
     <div class="qv-media">
       <model-viewer id="qvMv" class="qv-mv" camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none" auto-rotate auto-rotate-delay="3000" rotation-per-second="14deg" environment-image="neutral" exposure="1.05" shadow-intensity="1" shadow-softness="1" field-of-view="28deg" reveal="auto">
         <div slot="progress-bar" class="mv-progress"><span></span></div>
       </model-viewer>
       <img id="qvImg" class="qv-img" alt="" hidden>
-      <p class="hint qv-hint" id="qvHint" data-en="Drag to rotate">Seret untuk pusing</p>
+      <div class="qv-set" id="qvSet" hidden></div>
+      <p class="hint qv-hint" id="qvHint" data-bm="Seret untuk pusing">Drag to rotate</p>
     </div>
     <div class="qv-info">
       <h2 id="qvName"></h2>
       <p class="qv-price" id="qvPrice"></p>
       <p class="qv-desc" id="qvDesc"></p>
       <div class="qv-field">
-        <p class="ctl-label"><span data-en="Pattern">Corak</span>: <span id="qvPatName" class="mute"></span></p>
-        <div class="swatches" id="qvSwatches" role="radiogroup" aria-label="Corak" data-en-label="Pattern"></div>
+        <p class="ctl-label"><span data-bm="Corak">Pattern</span>: <span id="qvPatName" class="mute"></span></p>
+        <div class="swatches" id="qvSwatches" role="radiogroup" aria-label="Pattern" data-bm-label="Corak"></div>
       </div>
       <div id="qvOpts"></div>
       <div class="qv-buy">
-        <div class="qty" aria-label="Kuantiti" data-en-label="Quantity"><button type="button" id="qvMinus" aria-label="Kurang" data-en-label="Less">&minus;</button><span id="qvQty">1</span><button type="button" id="qvPlus" aria-label="Tambah" data-en-label="More">+</button></div>
-        <button type="button" class="btn btn-ink grow" id="qvAdd" data-en="Add to bag">Tambah ke beg</button>
+        <div class="qty" aria-label="Quantity" data-bm-label="Kuantiti"><button type="button" id="qvMinus" aria-label="Less" data-bm-label="Kurang">&minus;</button><span id="qvQty">1</span><button type="button" id="qvPlus" aria-label="More" data-bm-label="Tambah">+</button></div>
+        <button type="button" class="btn btn-ink grow" id="qvAdd" data-bm="Tambah ke beg">Add to bag</button>
       </div>
       <p class="qv-err" id="qvErr" role="alert"></p>
       <ul class="qv-notes">
         <li id="qvMade"></li>
-        <li data-en="Ships in 3 to 5 working days. RM8 shipping, free from RM100.">Dihantar dalam 3 hingga 5 hari bekerja. Penghantaran RM8, percuma dari RM100.</li>
-        <li data-en="Returns within 14 days if unused.">Boleh dipulangkan dalam 14 hari jika belum digunakan.</li>
+        <li data-bm="Dihantar dalam 3 hingga 5 hari bekerja. Penghantaran RM8, percuma dari RM100.">Ships in 3 to 5 working days. RM8 shipping, free from RM100.</li>
+        <li data-bm="Boleh dipulangkan dalam 14 hari jika belum digunakan.">Returns within 14 days if unused.</li>
       </ul>
     </div>
   </div>
@@ -304,7 +323,7 @@
   <div class="drawer-in">
     <div class="drawer-head">
       <h2 id="drawerTitle"></h2>
-      <button type="button" class="x" data-close aria-label="Tutup" data-en-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button type="button" class="x" data-close aria-label="Close" data-bm-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="drawer-body" id="drawerBody"></div>
     <div class="drawer-foot" id="drawerFoot"></div>
@@ -313,13 +332,19 @@
 
 <!-- POLICY -->
 <dialog class="policy" id="policy" aria-labelledby="policyTitle">
-  <button type="button" class="x" data-close aria-label="Tutup" data-en-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="x" data-close aria-label="Close" data-bm-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <h2 id="policyTitle"></h2>
   <div id="policyBody"></div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/app.js?v=10" defer></script>
+<script>(function(d){var q=function(x){return document.querySelectorAll(x)},bm=d.classList.contains("lang-wait");
+q("[data-bm]").forEach(function(e){e.dataset.en=e.innerHTML;if(bm)e.innerHTML=e.dataset.bm});
+q("[data-bm-label]").forEach(function(e){e.dataset.enLabel=e.getAttribute("aria-label")||"";if(bm)e.setAttribute("aria-label",e.dataset.bmLabel)});
+q("[data-bm-alt]").forEach(function(e){e.dataset.enAlt=e.getAttribute("alt")||"";if(bm)e.setAttribute("alt",e.dataset.bmAlt)});
+if(bm)q("#lang button").forEach(function(b){var on=b.dataset.l==="bm";b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
+d.classList.remove("lang-wait")})(document.documentElement)</script>
+<script src="js/app.js?v=13" defer></script>
 </body>
 </html>

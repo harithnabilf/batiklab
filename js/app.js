@@ -7,8 +7,10 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------------- data ---------------- */
+  // Studio colour presets (Reka sendiri). The pitch demo uses these four: keep ids and colours.
   const PATTERNS = [
     { id: "indigo", bm: "Indigo Klasik", en: "Classic Indigo", bg: "#14244f", petal: "#b3263a", petal2: "#e06a5a", leaf: "#1f7a72", line: "#e9c46a" },
     { id: "maroon", bm: "Maroon Diraja", en: "Royal Maroon", bg: "#5e1222", petal: "#e8a33d", petal2: "#f6d27a", leaf: "#2b5d4f", line: "#f3e3c3" },
@@ -16,6 +18,10 @@
     { id: "krim", bm: "Krim Pantai", en: "Coast Cream", bg: "#efe4cf", petal: "#14244f", petal2: "#3d5a99", leaf: "#1f6f6b", line: "#8a1c2b" }
   ];
   const PAT = Object.fromEntries(PATTERNS.map(p => [p.id, p]));
+
+  // Collection designs. Ids key the photo files (media/products/<product>-<id>.webp) and 3D textures.
+  const DESIGNS = PATTERNS.map(p => ({ ...p }));
+  const DES = Object.fromEntries(DESIGNS.map(d => [d.id, d]));
 
   const PRODUCTS = [
     { id: "sleeve", studio: "laptop", name: "Laptop Sleeve", price: 49,
@@ -39,15 +45,27 @@
       bm: "Untuk pengecas, kabel dan power bank.", en: "For your charger, cables and power bank." }
   ];
   const PROD = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
-  const HAS_3D = new Set(["sleeve", "phone", "pods", "ipad", "strap", "mat", "pouch"]);
+  // Each product opens on a different design so the grid shows the range.
+  const DEFAULT_DESIGN = { sleeve: "maroon", phone: "indigo", pods: "hijau", ipad: "krim", strap: "krim", mat: "maroon", pouch: "indigo" };
+  // Which designs have a 3D texture for each product. Anything else shows the photo instead.
+  const ALL = DESIGNS.map(d => d.id);
+  const TEX3D = { sleeve: ALL, phone: ALL, pods: ALL, ipad: ALL, strap: ALL, mat: ALL, pouch: ALL };
+  const has3d = (pid, des) => !!(TEX3D[pid] && TEX3D[pid].includes(des));
+  const BASE_TEX = { sleeve: "indigo", phone: "indigo", pods: "indigo", ipad: "indigo", strap: "indigo", mat: "indigo", pouch: "indigo" }; // texture baked into each GLB
   const CAM = { sleeve: "28deg 80deg 122%", phone: "30deg 80deg 118%", pods: "35deg 72deg 128%", ipad: "28deg 80deg 118%", strap: "25deg 78deg 122%", mat: "12deg 48deg 112%", pouch: "30deg 74deg 124%" };
-  const SET = { id: "set", name: "Set Lab 3-in-1", price: 99, was: 117,
-    bm: "Laptop sleeve, phone case dan AirPods case dalam satu corak yang sepadan.", en: "A laptop sleeve, phone case and AirPods case in one matching pattern." };
+
+  // Set Lab: laptop sleeve + phone case + one piece the buyer picks. 15% off the three single prices, rounded down.
+  const SET_NAME = "Set Lab 3-in-1", SET_BASE = ["sleeve", "phone"], SET_THIRDS = ["pouch", "pods", "strap", "mat", "ipad"], SET_DEFAULT = "pods";
+  const SET_IMG = { pods: "set-lab" }; // photo per third piece; falls back to set-lab
+  const setWas = th => SET_BASE.reduce((a, id) => a + PROD[id].price, 0) + PROD[th].price;
+  const setPrice = th => Math.floor(setWas(th) * 85 / 100);
+  let setThird = SET_DEFAULT;
+
   const CUSTOM_FEE = 15, SHIP = 8, FREE_FROM = 100, STUDENT = 0.10;
   const STATES = ["Johor", "Kedah", "Kelantan", "Melaka", "Negeri Sembilan", "Pahang", "Perak", "Perlis", "Pulau Pinang", "Sabah", "Sarawak", "Selangor", "Terengganu", "Kuala Lumpur", "Labuan", "Putrajaya"];
 
   /* ---------------- i18n ---------------- */
-  let LANG = store.get("bl-lang", "bm") === "en" ? "en" : "bm";
+  let LANG = store.get("bl-lang", "en") === "bm" ? "bm" : "en";
   const T = {
     bag: ["Beg anda", "Your bag"], empty: ["Beg anda kosong.", "Your bag is empty."], browse: ["Lihat koleksi", "See the collection"],
     subtotal: ["Jumlah kecil", "Subtotal"], student: ["Saya pelajar (diskaun 10%)", "I'm a student (10% off)"], studentD: ["Diskaun pelajar", "Student discount"],
@@ -64,20 +82,23 @@
     doneT: ["Pra-tempahan diterima.", "Pre-order placed."], orderNo: ["Nombor pra-tempahan", "Pre-order number"],
     doneP: ["Kami simpan pra-tempahan ini pada peranti anda. BatikLab belum mula menjual, jadi tiada bayaran diambil dan tiada e-mel dihantar.", "We saved this pre-order on your device. BatikLab has not started selling yet, so no payment is taken and no email is sent."],
     close: ["Tutup", "Close"], added: ["Ditambah ke beg.", "Added to bag."], view: ["Lihat beg", "View bag"],
-    seeMore: ["Lihat", "View"], add: ["Tambah ke beg", "Add to bag"], in3d: ["3D", "3D"],
-    pattern: ["Corak", "Pattern"], custom: ["Reka sendiri", "Custom design"], customFee: ["termasuk RM15 reka sendiri", "includes RM15 custom fee"],
-    nameOn: ["Nama", "Name"], motif: ["Saiz motif", "Motif size"], fine: ["Halus", "Fine"], med: ["Sederhana", "Medium"], large: ["Besar", "Large"],
+    seeMore: ["Lihat", "View"], add: ["Tambah ke beg", "Add to bag"],
+    pattern: ["Corak", "Pattern"], custom: ["Reka sendiri", "Custom design"], customShort: ["reka sendiri", "custom design"],
+    nameOn: ["Nama", "Name"], foil: ["kerajang emas", "gold foil"], motif: ["Saiz motif", "Motif size"], fine: ["Halus", "Fine"], med: ["Sederhana", "Medium"], large: ["Besar", "Large"],
     ownColours: ["Warna sendiri", "Own colours"], needOpt: ["Sila isi model peranti anda.", "Please enter your device model."],
     made: ["Corak dilukis dengan canting, kemudian dicetak pada produk ini.", "Pattern drawn with a canting, then printed on this product."],
     madeSet: ["Ketiga-tiga produk dicetak daripada lukisan batik yang sama.", "All three pieces are printed from the same batik drawing."],
-    setIncl: ["Dalam set: Laptop Sleeve, Phone Case, AirPods Case.", "In the set: Laptop Sleeve, Phone Case, AirPods Case."],
+    setIncl: ["Dalam set", "In the set"], setDesc: ["Laptop sleeve dan phone case, serta satu lagi produk pilihan anda.", "A laptop sleeve and a phone case, plus one more piece you choose."],
+    third: ["Produk ketiga", "Third piece"], save: ["Jimat", "Save"], thirdOpt: ["Pilihan produk ketiga", "Third piece option"],
     soundOn: ["Hidupkan bunyi", "Turn sound on"], soundOff: ["Matikan bunyi", "Turn sound off"], openBag: ["Buka beg", "Open bag"],
-    bagItems: ["item", "items"], save18: ["Jimat RM18", "Save RM18"], pickSet: ["Pilih set", "Choose set"], preorder: ["Pra-tempahan", "Pre-order"],
-    policyShip: ["Penghantaran", "Shipping"], policyRet: ["Pemulangan", "Returns"], policyPriv: ["Privasi", "Privacy"], policyTerms: ["Terma", "Terms"]
+    bagItems: ["item", "items"], preorder: ["Pra-tempahan", "Pre-order"], drag: ["Seret untuk pusing", "Drag to rotate"],
+    policyShip: ["Penghantaran", "Shipping"], policyRet: ["Pemulangan", "Returns"], policyPriv: ["Privasi", "Privacy"], policyTerms: ["Terma", "Terms"],
+    setAlt: ["Laptop sleeve, phone case dan {x} bercorak Indigo Klasik di atas batu, dengan sebatang canting tembaga", "Laptop sleeve, phone case and {x} in Classic Indigo on a stone plinth, with a brass canting"]
   };
   const t = k => (T[k] ? T[k][LANG === "en" ? 1 : 0] : k);
   const L = o => (o ? (LANG === "en" ? o.en : o.bm) : "");
   const rm = n => "RM" + (Math.round(n * 100) / 100).toFixed(Number.isInteger(Math.round(n * 100) / 100) ? 0 : 2);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const POLICIES = {
     ship: { t: "policyShip", bm: ["Kami menghantar ke seluruh Malaysia. Kos penghantaran ialah RM8, dan percuma untuk tempahan RM100 ke atas selepas diskaun.", "Produk biasa dihantar dalam 3 hingga 5 hari bekerja. Produk Reka sendiri perlu 7 hari bekerja untuk siap sebelum dihantar."],
@@ -110,26 +131,58 @@
     return `url("data:image/svg+xml;utf8,${encodeURIComponent(s + "</svg>")}")`;
   }
   const PAT_URL = Object.fromEntries(PATTERNS.map(p => [p.id, patternSVG(p)]));
+  const desSwatch = d => d.sw ? `url("${d.sw}")` : patternSVG(d);
+  const DES_URL = Object.fromEntries(DESIGNS.map(d => [d.id, desSwatch(d)]));
 
-  function swatchButtons(container, current, onPick, small) {
+  // Radio swatches for collection designs (hero, tiles, quick view)
+  function swatchButtons(container, current, onPick) {
     container.innerHTML = "";
-    PATTERNS.forEach(p => {
+    DESIGNS.forEach(p => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "sw"; b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", String(p.id === current));
+      b.tabIndex = p.id === current ? 0 : -1;
       b.setAttribute("aria-label", L(p)); b.title = L(p); b.dataset.pat = p.id;
-      b.style.backgroundImage = PAT_URL[p.id]; b.style.backgroundColor = p.bg;
+      b.style.backgroundImage = DES_URL[p.id]; b.style.backgroundColor = p.bg;
       b.addEventListener("click", () => {
-        $$(".sw", container).forEach(x => x.setAttribute("aria-checked", String(x === b)));
+        $$(".sw", container).forEach(x => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; });
         onPick(p.id);
       });
       container.appendChild(b);
     });
-    container.addEventListener("keydown", e => {
-      if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
-      const btns = $$(".sw", container); const i = btns.indexOf(document.activeElement); if (i < 0) return;
-      const n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length]; n.focus(); n.click(); e.preventDefault();
+    if (!container.dataset.keys) {
+      container.dataset.keys = "1";
+      container.addEventListener("keydown", e => {
+        if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+        const btns = $$(".sw", container); const i = btns.indexOf(document.activeElement); if (i < 0) return;
+        const fwd = e.key === "ArrowRight" || e.key === "ArrowDown";
+        const n = btns[(i + (fwd ? 1 : btns.length - 1)) % btns.length]; n.focus(); n.click(); e.preventDefault();
+      });
+    }
+  }
+  // Generic radio chips (Set Lab third piece, studio product)
+  function chipRadios(container, items, current, onPick) {
+    container.innerHTML = "";
+    items.forEach(it => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.setAttribute("role", "radio"); b.dataset.v = it.v;
+      b.setAttribute("aria-checked", String(it.v === current)); b.tabIndex = it.v === current ? 0 : -1;
+      b.innerHTML = it.html;
+      b.addEventListener("click", () => {
+        $$(".chip", container).forEach(x => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; });
+        onPick(it.v);
+      });
+      container.appendChild(b);
     });
+    if (!container.dataset.keys) {
+      container.dataset.keys = "1";
+      container.addEventListener("keydown", e => {
+        if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+        const btns = $$(".chip", container); const i = btns.indexOf(document.activeElement); if (i < 0) return;
+        const fwd = e.key === "ArrowRight" || e.key === "ArrowDown";
+        const n = btns[(i + (fwd ? 1 : btns.length - 1)) % btns.length]; n.focus(); n.click(); e.preventDefault();
+      });
+    }
   }
 
   /* ---------------- 3D pattern swap ---------------- */
@@ -138,9 +191,9 @@
     mv.dataset.want = pat;
     if (!mv.model || !mv.model.materials || !mv.model.materials.length) return;
     try {
-      const slots = mv.model.materials.map(m => m.pbrMetallicRoughness.baseColorTexture).filter(Boolean);
+      const slots = mv.model.materials.map(m => m.pbrMetallicRoughness.baseColorTexture).filter(s => s && s.texture);
       if (!mv._orig) mv._orig = slots.map(s => s.texture);
-      if (pat === "indigo") { slots.forEach((s, i) => mv._orig[i] && s.setTexture(mv._orig[i])); return; }
+      if (pat === (BASE_TEX[id] || "indigo")) { slots.forEach((s, i) => mv._orig[i] && s.setTexture(mv._orig[i])); return; }
       const key = mv.id + ":" + id + ":" + pat;
       let tex = texCache.get(key);
       if (!tex) { tex = await mv.createTexture(`media/models/tex/${id}-${pat}.webp`); texCache.set(key, tex); }
@@ -152,17 +205,18 @@
     mv.addEventListener("load", () => {
       mv._orig = null;
       [...texCache.keys()].filter(k => k.startsWith(mv.id + ":")).forEach(k => texCache.delete(k));
-      if (mv.dataset.want && mv.dataset.want !== "indigo" && mv.dataset.pid) applyModelPattern(mv, mv.dataset.pid, mv.dataset.want);
+      const pid = mv.dataset.pid;
+      if (pid && mv.dataset.want && mv.dataset.want !== (BASE_TEX[pid] || "indigo")) applyModelPattern(mv, pid, mv.dataset.want);
     });
     mv.addEventListener("progress", e => { const bar = mv.querySelector(".mv-progress span"); if (bar) bar.style.setProperty("--p", Math.round(e.detail.totalProgress * 100) + "%"); const wrap = mv.querySelector(".mv-progress"); if (wrap) wrap.style.opacity = e.detail.totalProgress >= 1 ? "0" : "1"; });
   }
 
   /* ---------------- hero ---------------- */
   const heroMv = $("#heroMv"), hero = $(".hero");
-  let heroPat = "indigo";
+  let heroPat = DEFAULT_DESIGN.phone;
   function renderHeroPick() {
-    swatchButtons($("#heroSwatches"), heroPat, id => { heroPat = id; $("#heroPatName").textContent = L(PAT[id]); applyModelPattern(heroMv, "phone", id); });
-    $("#heroPatName").textContent = L(PAT[heroPat]);
+    swatchButtons($("#heroSwatches"), heroPat, id => { heroPat = id; $("#heroPatName").textContent = L(DES[id]); applyModelPattern(heroMv, "phone", id); });
+    $("#heroPatName").textContent = L(DES[heroPat]);
   }
   if (heroMv) {
     heroMv.dataset.pid = "phone";
@@ -177,17 +231,19 @@
 
   /* ---------------- collection ---------------- */
   const tilePat = {};
+  const tileDes = id => tilePat[id] || DEFAULT_DESIGN[id] || "indigo";
   function renderGrid() {
     const grid = $("#grid"); grid.innerHTML = "";
     PRODUCTS.forEach(p => {
-      const cur = tilePat[p.id] || "indigo";
+      const cur = tileDes(p.id);
       const li = document.createElement("li"); li.className = "tile";
       li.innerHTML = `
         <button type="button" class="tile-media" data-view="${p.id}" aria-label="${t("seeMore")} ${p.name}">
-          <img src="media/products/${p.id}-${cur}.webp" alt="${p.name}, ${L(PAT[cur])}" loading="lazy" width="1000" height="1000">
-          ${HAS_3D.has(p.id) ? `<span class="badge3d">3D</span>` : ""}
+          <img src="media/products/${p.id}-${cur}.webp" alt="${p.name}, ${L(DES[cur])}" loading="lazy" width="1000" height="1000">
+          <span class="badge3d"${has3d(p.id, cur) ? "" : " hidden"}>3D</span>
         </button>
-        <div class="swatches" role="radiogroup" aria-label="${t("pattern")}"></div>
+        <div class="swatches" role="radiogroup" aria-label="${t("pattern")}, ${p.name}"></div>
+        <p class="t-pat">${L(DES[cur])}</p>
         <h3>${p.name}</h3>
         <p class="t-desc">${L(p)}</p>
         <p class="t-price">${rm(p.price)}</p>
@@ -196,80 +252,126 @@
       swatchButtons($(".swatches", li), cur, id => {
         tilePat[p.id] = id;
         const img = $(".tile-media img", li);
+        $(".t-pat", li).textContent = L(DES[id]);
+        $(".badge3d", li).hidden = !has3d(p.id, id);
         const n = new Image(); n.src = `media/products/${p.id}-${id}.webp`;
-        n.decode().catch(() => {}).finally(() => { img.src = n.src; img.alt = `${p.name}, ${L(PAT[id])}`; });
+        n.decode().catch(() => {}).finally(() => { img.src = n.src; img.alt = `${p.name}, ${L(DES[id])}`; });
       });
     });
-    const st = document.createElement("li"); st.className = "tile tile-set";
-    st.innerHTML = `
-        <button type="button" class="tile-media" data-view="set" aria-label="${t("seeMore")} ${SET.name}">
-          <img src="media/img/set-lab-1200.webp" alt="${SET.name}" loading="lazy" width="1200" height="675" style="object-position:72% 50%">
-        </button>
-        <div class="swatches"><span class="save-tag">${t("save18")}</span></div>
-        <h3>${SET.name}</h3>
-        <p class="t-desc">${L(SET)}</p>
-        <p class="t-price">${rm(SET.price)}<s>${rm(SET.was)}</s></p>
-        <div class="t-act"><button type="button" class="btn btn-ink" data-view="set">${t("pickSet")}</button></div>`;
-    grid.appendChild(st);
-    // warm the cache for other colourways after first paint
-    if ("requestIdleCallback" in window) requestIdleCallback(() => PRODUCTS.forEach(p => PATTERNS.forEach(c => { if (c.id !== "indigo") { const i = new Image(); i.src = `media/products/${p.id}-${c.id}.webp`; } })), { timeout: 4000 });
+    // warm the cache for other designs after first paint
+    if ("requestIdleCallback" in window) requestIdleCallback(() => PRODUCTS.forEach(p => DESIGNS.forEach(c => { if (c.id !== tileDes(p.id)) { const i = new Image(); i.src = `media/products/${p.id}-${c.id}.webp`; } })), { timeout: 4000 });
   }
   $("#grid").addEventListener("click", e => {
     const v = e.target.closest("[data-view]"); if (v) return openQV(v.dataset.view);
     const q = e.target.closest("[data-quick]");
-    if (q) { const p = PROD[q.dataset.quick]; if (p.opt) return openQV(p.id); addToCart({ type: "product", id: p.id, pattern: tilePat[p.id] || "indigo", opts: {}, qty: 1 }); }
+    if (q) { const p = PROD[q.dataset.quick]; if (p.opt) return openQV(p.id); addToCart({ type: "product", id: p.id, pattern: tileDes(p.id), opts: {}, qty: 1 }); }
   });
 
+  /* ---------------- set lab section ---------------- */
+  function thirdChips(container, current, onPick, dark) {
+    chipRadios(container, SET_THIRDS.map(id => ({ v: id, html: `<img src="media/products/${id}-indigo.webp" alt="" width="40" height="40" loading="lazy"><span>${PROD[id].name}</span><em>${rm(PROD[id].price)}</em>` })), current, onPick);
+    container.classList.toggle("on-dark", !!dark);
+  }
+  function setImgFor(th) { return SET_IMG[th] || "set-lab"; }
+  function renderSetSection() {
+    thirdChips($("#setThird"), setThird, th => { setThird = th; updateSetSection(); }, true);
+    updateSetSection();
+  }
+  function updateSetSection() {
+    $("#setPrice").textContent = rm(setPrice(setThird));
+    $("#setWas").textContent = rm(setWas(setThird));
+    $("#setSave").textContent = `${t("save")} ${rm(setWas(setThird) - setPrice(setThird))}`;
+    const img = $("#setImg"), base = setImgFor(setThird);
+    const shows = Object.keys(SET_IMG).find(k => SET_IMG[k] === base) || "pods";
+    const src = `media/img/${base}-1200.webp`;
+    if (!img.src.endsWith(src)) { img.src = src; img.srcset = `media/img/${base}-1200.webp 1200w, media/img/${base}-2400.webp 2400w`; }
+    img.alt = t("setAlt").replace("{x}", PROD[shows].name);
+  }
+  $("#openSet").addEventListener("click", () => openQV("set"));
+
   /* ---------------- quick view ---------------- */
-  const qv = $("#qv"), qvMv = $("#qvMv"), qvImg = $("#qvImg");
+  const qv = $("#qv"), qvMv = $("#qvMv"), qvImg = $("#qvImg"), qvSet = $("#qvSet");
   let qvState = null;
   if (qvMv) { watchModel(qvMv); }
   function openQV(id) {
     const isSet = id === "set";
-    const p = isSet ? SET : PROD[id];
-    qvState = { id, isSet, pattern: isSet ? "indigo" : (tilePat[id] || "indigo"), qty: 1, opts: {} };
+    qvState = { id, isSet, pattern: isSet ? "indigo" : tileDes(id), third: setThird, qty: 1, opts: {} };
     renderQV();
-    const can3d = !isSet && HAS_3D.has(id) && customElements.get("model-viewer");
-    qvMv.hidden = !can3d; qvImg.hidden = !!can3d; $("#qvHint").hidden = !can3d;
-    if (can3d) {
-      qvMv.dataset.pid = id; qvMv.dataset.want = qvState.pattern;
-      qvMv.poster = `media/products/${id}-${qvState.pattern}.webp`;
-      if (qvMv.getAttribute("src") !== `media/models/${id}.glb`) qvMv.src = `media/models/${id}.glb`;
-      else applyModelPattern(qvMv, id, qvState.pattern);
-      qvMv.alt = `${p.name}, ${L(PAT[qvState.pattern])}`;
-      qvMv.cameraOrbit = CAM[id] || "30deg 78deg 120%"; qvMv.autoRotate = true;
-      qvMv.resetTurntableRotation && qvMv.resetTurntableRotation(); qvMv.jumpCameraToGoal && qvMv.jumpCameraToGoal();
-    } else {
-      setQvImage();
-    }
+    qvMedia(true);
     qv.showModal();
+  }
+  function qvMedia(first) {
+    const s = qvState;
+    const can3d = !s.isSet && has3d(s.id, s.pattern) && !!customElements.get("model-viewer");
+    qvMv.hidden = !can3d; qvImg.hidden = can3d || s.isSet; qvSet.hidden = !s.isSet; $("#qvHint").hidden = !can3d;
+    if (s.isSet) return renderQvSet();
+    if (!can3d) return setQvImage();
+    const p = PROD[s.id];
+    qvMv.dataset.pid = s.id; qvMv.dataset.want = s.pattern;
+    qvMv.alt = `${p.name}, ${L(DES[s.pattern])}`;
+    if (qvMv.getAttribute("src") !== `media/models/${s.id}.glb`) {
+      qvMv.poster = `media/products/${s.id}-${s.pattern}.webp`;
+      qvMv.src = `media/models/${s.id}.glb`;
+    } else applyModelPattern(qvMv, s.id, s.pattern);
+    if (first) {
+      qvMv.cameraOrbit = CAM[s.id] || "30deg 78deg 120%"; qvMv.autoRotate = true;
+      qvMv.resetTurntableRotation && qvMv.resetTurntableRotation(); qvMv.jumpCameraToGoal && qvMv.jumpCameraToGoal();
+    }
   }
   function setQvImage() {
     const s = qvState;
-    qvImg.src = s.isSet ? "media/img/set-lab-1200.webp" : `media/products/${s.id}-${s.pattern}.webp`;
-    qvImg.alt = s.isSet ? SET.name : `${PROD[s.id].name}, ${L(PAT[s.pattern])}`;
-    qvImg.style.objectPosition = s.isSet ? "68% 50%" : "50% 50%";
+    qvImg.src = `media/products/${s.id}-${s.pattern}.webp`;
+    qvImg.alt = `${PROD[s.id].name}, ${L(DES[s.pattern])}`;
+  }
+  function renderQvSet() {
+    const s = qvState, ids = [...SET_BASE, s.third];
+    qvSet.innerHTML = ids.map(id => `<img src="media/products/${id}-${s.pattern}.webp" alt="${PROD[id].name}, ${L(DES[s.pattern])}" width="1000" height="1000">`).join("");
   }
   function renderQV() {
-    const s = qvState; const p = s.isSet ? SET : PROD[s.id];
-    $("#qvName").textContent = p.name;
-    $("#qvPrice").innerHTML = rm(p.price) + (s.isSet ? ` <s>${rm(SET.was)}</s>` : "");
-    $("#qvDesc").textContent = L(p) + (s.isSet ? " " + t("setIncl") : "");
-    $("#qvPatName").textContent = L(PAT[s.pattern]);
-    $("#qvMade").textContent = s.isSet ? t("madeSet") : t("made");
+    const s = qvState;
+    if (s.isSet) {
+      $("#qvName").textContent = SET_NAME;
+      $("#qvPrice").innerHTML = `${rm(setPrice(s.third))} <s>${rm(setWas(s.third))}</s> <span class="save-tag">${t("save")} ${rm(setWas(s.third) - setPrice(s.third))}</span>`;
+      $("#qvDesc").textContent = `${t("setDesc")} ${t("setIncl")}: ${[...SET_BASE, s.third].map(id => PROD[id].name).join(", ")}.`;
+      $("#qvMade").textContent = t("madeSet");
+    } else {
+      const p = PROD[s.id];
+      $("#qvName").textContent = p.name;
+      $("#qvPrice").textContent = rm(p.price);
+      $("#qvDesc").textContent = L(p);
+      $("#qvMade").textContent = t("made");
+    }
+    $("#qvPatName").textContent = L(DES[s.pattern]);
     swatchButtons($("#qvSwatches"), s.pattern, id => {
-      s.pattern = id; $("#qvPatName").textContent = L(PAT[id]);
-      if (!qvMv.hidden) { applyModelPattern(qvMv, s.id, id); qvMv.alt = `${p.name}, ${L(PAT[id])}`; }
-      else if (!s.isSet) setQvImage();
+      s.pattern = id; $("#qvPatName").textContent = L(DES[id]);
+      qvMedia(false);
     });
-    const box = $("#qvOpts"); box.innerHTML = "";
-    const opts = s.isSet ? [PROD.phone.opt, PROD.pods.opt, PROD.sleeve.opt] : (p.opt ? [p.opt] : []);
-    opts.forEach((o, i) => {
-      const key = s.isSet ? ["phoneModel", "podsModel", "size"][i] : o.key;
+    renderQvOpts();
+    $("#qvQty").textContent = s.qty; $("#qvErr").textContent = "";
+  }
+  function renderQvOpts() {
+    const s = qvState, box = $("#qvOpts"); box.innerHTML = "";
+    let opts;
+    if (s.isSet) {
+      const tw = document.createElement("div"); tw.className = "qv-opt";
+      tw.innerHTML = `<p class="ctl-label" id="qvThirdL">${t("third")}</p><div class="chips" id="qvThird" role="radiogroup" aria-labelledby="qvThirdL"></div>`;
+      box.appendChild(tw);
+      thirdChips($("#qvThird"), s.third, th => {
+        s.third = th; delete s.opts.thirdOpt; setThird = th; updateSetSection();
+        renderQV(); renderQvSet();
+        const b = $(`#qvThird [data-v="${th}"]`); b && b.focus();
+      });
+      opts = [[PROD.sleeve.opt, "size"], [PROD.phone.opt, "phoneModel"]];
+      if (PROD[s.third].opt) opts.push([PROD[s.third].opt, "thirdOpt"]);
+    } else {
+      const p = PROD[s.id];
+      opts = p.opt ? [[p.opt, p.opt.key]] : [];
+    }
+    opts.forEach(([o, key]) => {
       const wrap = document.createElement("div"); wrap.className = "qv-opt";
       const fid = "qvo-" + key;
       let html = `<label class="ctl-label" for="${fid}">${L(o)}</label>`;
-      if (o.type === "text") html += `<input id="${fid}" type="text" maxlength="40" autocomplete="off" placeholder="${o.ph[LANG === "en" ? 1 : 0]}" value="${(s.opts[key] || "").replace(/"/g, "&quot;")}">`;
+      if (o.type === "text") html += `<input id="${fid}" type="text" maxlength="40" autocomplete="off" placeholder="${o.ph[LANG === "en" ? 1 : 0]}" value="${esc(s.opts[key] || "")}">`;
       else html += `<select id="${fid}">${o.values.map(v => `<option value="${v[0]}"${s.opts[key] === v[0] ? " selected" : ""}>${LANG === "en" ? v[2] : v[1]}</option>`).join("")}</select>`;
       wrap.innerHTML = html; box.appendChild(wrap);
       const el = $("#" + fid);
@@ -277,7 +379,6 @@
       el.addEventListener("input", () => { s.opts[key] = el.value.trim(); $("#qvErr").textContent = ""; });
       el.dataset.required = o.type === "text" ? "1" : "";
     });
-    $("#qvQty").textContent = s.qty; $("#qvErr").textContent = "";
   }
   $("#qvMinus").addEventListener("click", () => { qvState.qty = Math.max(1, qvState.qty - 1); $("#qvQty").textContent = qvState.qty; });
   $("#qvPlus").addEventListener("click", () => { qvState.qty = Math.min(20, qvState.qty + 1); $("#qvQty").textContent = qvState.qty; });
@@ -285,16 +386,19 @@
     const s = qvState;
     const missing = $$("#qvOpts [data-required='1']").find(el => !el.value.trim());
     if (missing) { $("#qvErr").textContent = t("needOpt"); missing.focus(); return; }
-    addToCart({ type: s.isSet ? "set" : "product", id: s.id, pattern: s.pattern, opts: { ...s.opts }, qty: s.qty });
+    const item = { type: s.isSet ? "set" : "product", id: s.id, pattern: s.pattern, opts: { ...s.opts }, qty: s.qty };
+    if (s.isSet) item.third = s.third;
+    addToCart(item);
     qv.close();
   });
-  $("#openSet").addEventListener("click", () => openQV("set"));
 
   /* ---------------- cart ---------------- */
   let cart = store.get("bl-cart", []);
+  const migrate = c => { c.forEach(it => { if (it.type === "set" && !it.third) it.third = "pods"; }); return c; }; // sets saved before the third-piece choice had AirPods
+  cart = migrate(cart);
   let student = store.get("bl-student", false);
-  const keyOf = it => [it.type, it.id, it.pattern || "", JSON.stringify(it.opts || {}), JSON.stringify(it.custom || {})].join("|");
-  function unitPrice(it) { return it.type === "set" ? SET.price : it.type === "custom" ? PROD[it.id].price + CUSTOM_FEE : PROD[it.id].price; }
+  const keyOf = it => [it.type, it.id, it.third || "", it.pattern || "", JSON.stringify(it.opts || {}), JSON.stringify(it.custom || {})].join("|");
+  function unitPrice(it) { return it.type === "set" ? setPrice(it.third || "pods") : it.type === "custom" ? PROD[it.id].price + CUSTOM_FEE : PROD[it.id].price; }
   function totals() {
     const sub = cart.reduce((a, it) => a + unitPrice(it) * it.qty, 0);
     const disc = student ? Math.round(sub * STUDENT * 100) / 100 : 0;
@@ -315,23 +419,25 @@
     if (ex) ex.qty = Math.min(20, ex.qty + item.qty); else cart.push(item);
     saveCart(); updateCount(true); toast(t("added"), true);
   }
-  function itemTitle(it) { return it.type === "set" ? SET.name : PROD[it.id].name; }
+  function itemTitle(it) { return it.type === "set" ? SET_NAME : PROD[it.id].name; }
+  const optWord = v => /^\d{2}$/.test(v) ? v + (LANG === "en" ? " inch" : " inci") : v;
   function itemMeta(it) {
     const bits = [];
     if (it.type === "custom") {
       bits.push(t("custom"));
-      if (it.custom.preset) bits.push(L(PAT[it.custom.preset])); else bits.push(t("ownColours"));
+      if (it.custom.preset && PAT[it.custom.preset]) bits.push(L(PAT[it.custom.preset])); else bits.push(t("ownColours"));
       bits.push(t("motif") + ": " + scaleWord(it.custom.scale).toLowerCase());
-      if (it.custom.name) bits.push(t("nameOn") + ": " + it.custom.name);
+      if (it.custom.name) bits.push(`${t("nameOn")}: ${it.custom.name} (${t("foil")})`);
     } else {
-      bits.push(L(PAT[it.pattern]));
-      Object.values(it.opts || {}).filter(Boolean).forEach(v => bits.push(/^\d{2}$/.test(v) ? v + (LANG === "en" ? " inch" : " inci") : v));
+      if (it.type === "set") bits.push([...SET_BASE, it.third || "pods"].map(id => PROD[id].name).join(" + "));
+      if (DES[it.pattern]) bits.push(L(DES[it.pattern]));
+      Object.values(it.opts || {}).filter(Boolean).forEach(v => bits.push(optWord(v)));
     }
     return bits.join(", ");
   }
   function thumb(it) {
-    if (it.type === "set") return `<div class="line-img"><img src="media/img/set-lab-1200.webp" alt="" style="object-position:70% 50%"></div>`;
-    if (it.type === "custom") return `<div class="line-img" style='background-image:${patternSVG(it.custom)};background-color:${it.custom.bg}'></div>`;
+    if (it.type === "set") return `<div class="line-img"><img src="media/products/sleeve-${it.pattern || "indigo"}.webp" alt=""></div>`;
+    if (it.type === "custom") return `<div class="line-img" style='background-image:${patternSVG(it.custom)};background-color:${it.custom.bg}'>${it.custom.name ? `<span class="line-foil${isLight(it.custom.bg) ? " on-light" : ""}">${esc(it.custom.name.slice(0, 3))}</span>` : ""}</div>`;
     return `<div class="line-img"><img src="media/products/${it.id}-${it.pattern}.webp" alt=""></div>`;
   }
 
@@ -376,7 +482,6 @@
     else return;
     saveCart(); renderDrawer();
   });
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   let form = store.get("bl-form", {});
   function renderCheckout(body, foot, title) {
@@ -464,24 +569,76 @@
   }
 
   /* ---------------- studio (Reka sendiri) ---------------- */
-  const PAL = { bg: ["#14244f", "#5e1222", "#1d4d43", "#efe4cf", "#111111", "#f2c6c2"], petal: ["#b3263a", "#e8a33d", "#e76f51", "#14244f", "#f4f1de", "#d77fa1"], leaf: ["#1f7a72", "#2b5d4f", "#a7c957", "#1f6f6b", "#c9a24a", "#81b29a"], line: ["#e9c46a", "#f3e3c3", "#ffffff", "#8a1c2b", "#111111"] };
+  const PAL = {
+    bg: [["#14244f", "Navy", "Nila"], ["#5e1222", "Maroon", "Marun"], ["#1d4d43", "Forest green", "Hijau hutan"], ["#efe4cf", "Cream", "Krim"], ["#111111", "Black", "Hitam"], ["#f2c6c2", "Blush pink", "Merah jambu"]],
+    petal: [["#b3263a", "Red", "Merah"], ["#e8a33d", "Saffron", "Kuning kunyit"], ["#e76f51", "Coral", "Jingga"], ["#14244f", "Navy", "Nila"], ["#f4f1de", "Ivory", "Putih gading"], ["#d77fa1", "Rose", "Merah mawar"]],
+    leaf: [["#1f7a72", "Teal", "Hijau kebiruan"], ["#2b5d4f", "Deep green", "Hijau tua"], ["#a7c957", "Lime", "Hijau pucuk"], ["#1f6f6b", "Sea green", "Hijau laut"], ["#c9a24a", "Gold", "Emas"], ["#81b29a", "Sage", "Hijau lumut"]],
+    line: [["#e9c46a", "Gold", "Emas"], ["#f3e3c3", "Sand", "Pasir"], ["#ffffff", "White", "Putih"], ["#8a1c2b", "Maroon", "Marun"], ["#111111", "Black", "Hitam"]]
+  };
   const cu = { ...PATTERNS[0], preset: "indigo", scale: 150, prod: "laptop" };
-  const STUDIO_TO_ID = { laptop: "sleeve", phone: "phone", pods: "pods", ipad: "ipad", strap: "strap", mat: "mat", pouch: "pouch" };
-  const FIT = { laptop: "scale(1)", phone: "scale(1.05)", pods: "scale(1.6)", ipad: "scale(1)", strap: "scale(1.1)", mat: "scale(1)", pouch: "scale(1.3)" };
-  const EXTRA = { laptop: '<div class="zip"></div><div class="pull"></div>', phone: '<div class="cam"></div>', pods: '<div class="lid"></div><div class="ring"></div>', ipad: '<div class="cam1"></div>', strap: '<div class="face">10:09</div>', mat: '<div class="stitch"></div>', pouch: '<div class="zip"></div><div class="loop"></div>' };
+  const STUDIO_TO_ID = Object.fromEntries(PRODUCTS.map(p => [p.studio, p.id]));
+  // size of each mock in px (before fitting), extra scale for small pieces, and where the foil name sits
+  const MOCK = {
+    laptop: { w: 420, h: 292, fit: 1, foil: { css: "right:30px;bottom:26px", fs: 21, max: 220 } },
+    phone: { w: 184, h: 372, fit: 1, foil: { css: "left:50%;bottom:52px;transform:translateX(-50%)", fs: 16, max: 136 } },
+    pods: { w: 170, h: 146, fit: 1.45, foil: { css: "left:50%;top:78px;transform:translateX(-50%)", fs: 12, max: 122 } },
+    ipad: { w: 280, h: 360, fit: 1, foil: { css: "left:50%;bottom:36px;transform:translateX(-50%)", fs: 18, max: 200 } },
+    strap: { w: 440, h: 62, fit: 1, foil: { css: "left:310px;top:50%;transform:translate(-50%,-50%)", fs: 16, max: 132 } },
+    mat: { w: 460, h: 196, fit: 1, foil: { css: "right:26px;bottom:20px", fs: 15, max: 190 } },
+    pouch: { w: 270, h: 172, fit: 1.2, foil: { css: "left:50%;bottom:30px;transform:translateX(-50%)", fs: 15, max: 190 } }
+  };
+  const EXTRA = {
+    laptop: '<i class="zip zip-t"></i><i class="zip zip-r"></i><i class="pull"></i>',
+    phone: '<i class="rim"></i><i class="cam"><b></b><b></b><b></b><s></s></i><i class="btn-k"></i>',
+    pods: '<i class="lid"></i><i class="led"></i><i class="ring"></i>',
+    ipad: '<i class="spine"></i><i class="cam1"></i>',
+    strap: '<i class="holes"></i><i class="keeper"></i><i class="buckle"></i><i class="face"><span>10:09</span></i>',
+    mat: '<i class="stitch"></i>',
+    pouch: '<i class="zip"></i><i class="pull"></i><i class="loop"></i>'
+  };
   function scaleWord(s) { return s < 120 ? t("fine") : s > 200 ? t("large") : t("med"); }
-  function markDots() { $$(".dots").forEach(d => $$("button", d).forEach(b => b.classList.toggle("on", b.dataset.c === cu[d.dataset.k]))); }
+  function isLight(hex) {
+    const c = hex.replace("#", ""); const v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
+    return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] > .35;
+  }
+  function markDots() { $$(".dots").forEach(d => $$("button", d).forEach(b => { const on = b.dataset.c === cu[d.dataset.k]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); })); }
+  let foilPrev = "";
+  function renderFoil() {
+    const foil = $("#cuFoil"), m = MOCK[cu.prod];
+    const name = $("#cuName").value.replace(/\s+/g, " ").trimStart().toUpperCase();
+    foil.style.cssText = m.foil.css + `;font-size:${m.foil.fs}px`;
+    foil.classList.toggle("on-light", isLight(cu.bg));
+    let same = 0; while (same < name.length && same < foilPrev.length && name[same] === foilPrev[same]) same++;
+    foil.innerHTML = "";
+    [...name].forEach((ch, i) => { const s = document.createElement("span"); s.textContent = ch === " " ? " " : ch; if (i >= same && !reduce) s.className = "new"; foil.appendChild(s); });
+    foilPrev = name;
+    foil.hidden = !name;
+    if (name) { const w = foil.scrollWidth; if (w > m.foil.max) foil.style.fontSize = Math.max(7, m.foil.fs * m.foil.max / w).toFixed(2) + "px"; }
+  }
+  function fitMock() {
+    const stage = $("#cuStage"), el = $("#cuMain"), m = MOCK[cu.prod];
+    const sw = stage.clientWidth - 40, sh = stage.clientHeight - 40;
+    const k = Math.min(m.fit, sw / m.w, sh / m.h);
+    el.style.setProperty("--k", k.toFixed(3));
+  }
   function renderCu() {
-    const el = $("#cuMain"), tag = $("#cuTag");
+    const el = $("#cuMain");
     el.className = "mock " + cu.prod;
-    $$(".zip,.pull,.cam,.lid,.ring,.cam1,.face,.stitch,.loop", el).forEach(x => x.remove());
+    el.style.width = MOCK[cu.prod].w + "px"; el.style.height = MOCK[cu.prod].h + "px";
+    $$("i", el).forEach(x => x.remove());
     el.insertAdjacentHTML("afterbegin", EXTRA[cu.prod]);
     el.style.backgroundImage = patternSVG(cu); el.style.backgroundColor = cu.bg; el.style.backgroundSize = cu.scale + "px " + cu.scale + "px";
-    el.style.transform = FIT[cu.prod];
-    const n = $("#cuName").value.trim(); tag.textContent = n.toUpperCase(); tag.style.display = n ? "block" : "none";
-    $("#cuPrice").textContent = rm(PROD[STUDIO_TO_ID[cu.prod]].price + CUSTOM_FEE);
+    fitMock(); renderFoil();
+    const p = PROD[STUDIO_TO_ID[cu.prod]];
+    $("#cuPrice").textContent = rm(p.price + CUSTOM_FEE);
+    $("#cuBreak").textContent = `${p.name} ${rm(p.price)} + ${t("customShort")} ${rm(CUSTOM_FEE)}`;
+    $("#cuProdName").textContent = p.name;
+    $("#cuPatName").textContent = cu.preset ? L(PAT[cu.preset]) : t("ownColours");
     $("#scV").textContent = scaleWord(cu.scale);
     markDots();
+  }
+  function renderStudioProducts() {
+    chipRadios($("#cuProd"), PRODUCTS.map(p => ({ v: p.studio, html: `<span>${p.name}</span><em>${rm(p.price)}</em>` })), cu.prod, v => { cu.prod = v; foilPrev = ""; renderCu(); });
   }
   const pre = $("#presets");
   function renderPresets() {
@@ -496,26 +653,38 @@
       pre.appendChild(b);
     });
   }
-  $$(".dots").forEach(d => {
-    const k = d.dataset.k;
-    PAL[k].forEach(c => {
-      const b = document.createElement("button"); b.type = "button"; b.style.background = c; b.dataset.c = c; b.setAttribute("aria-label", c);
-      b.addEventListener("click", () => { cu[k] = c; if (k === "petal") cu.petal2 = c; cu.preset = null; renderPresets(); renderCu(); });
-      d.appendChild(b);
+  function renderDots() {
+    $$(".dots").forEach(d => {
+      const k = d.dataset.k; d.innerHTML = "";
+      PAL[k].forEach(([c, en, bm]) => {
+        const b = document.createElement("button"); b.type = "button"; b.style.background = c; b.dataset.c = c;
+        b.setAttribute("aria-label", LANG === "en" ? en : bm); b.title = LANG === "en" ? en : bm;
+        b.addEventListener("click", () => { cu[k] = c; if (k === "petal") cu.petal2 = c; cu.preset = null; renderPresets(); renderCu(); });
+        d.appendChild(b);
+      });
     });
-  });
+  }
   $("#cuScale").addEventListener("input", e => { cu.scale = +e.target.value; renderCu(); });
-  $("#cuName").addEventListener("input", renderCu);
-  $$("#cuProd button").forEach(b => b.addEventListener("click", () => { $$("#cuProd button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", String(x === b)); }); cu.prod = b.dataset.p; renderCu(); }));
-  $$("#cuProd button").forEach(b => { b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(b.classList.contains("on"))); });
+  $("#cuName").addEventListener("input", renderFoil);
   $("#cuAdd").addEventListener("click", () => {
     const id = STUDIO_TO_ID[cu.prod];
-    addToCart({ type: "custom", id, qty: 1, custom: { preset: cu.preset, bg: cu.bg, petal: cu.petal, petal2: cu.petal2, leaf: cu.leaf, line: cu.line, scale: cu.scale, name: $("#cuName").value.trim().toUpperCase() } });
+    const name = $("#cuName").value.replace(/\s+/g, " ").trim().toUpperCase();
+    addToCart({ type: "custom", id, qty: 1, custom: { preset: cu.preset, bg: cu.bg, petal: cu.petal, petal2: cu.petal2, leaf: cu.leaf, line: cu.line, scale: cu.scale, name } });
   });
+  if ("ResizeObserver" in window) new ResizeObserver(() => fitMock()).observe($("#cuStage")); else addEventListener("resize", fitMock);
+  // gentle tilt that follows the pointer, so the piece reads as an object
+  const stageEl = $("#cuStage");
+  if (!reduce && matchMedia("(pointer: fine)").matches) {
+    let raf = 0;
+    stageEl.addEventListener("pointermove", e => {
+      const r = stageEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { stageEl.style.setProperty("--ry", (x * 10).toFixed(2) + "deg"); stageEl.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg"); });
+    });
+    stageEl.addEventListener("pointerleave", () => { stageEl.style.removeProperty("--ry"); stageEl.style.removeProperty("--rx"); });
+  }
 
   /* ---------------- film ---------------- */
   const film = $("#film"), frame = $("#filmFrame"), track = $("#filmTrack"), snd = $("#filmSound");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (film) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const p = film.play(); p && p.catch(() => {}); } else film.pause(); }), { threshold: .25 });
     io.observe(film);
@@ -547,26 +716,28 @@
   addEventListener("scroll", navCheck, { passive: true }); navCheck();
 
   /* ---------------- language ---------------- */
-  $$("[data-en]").forEach(el => el.dataset.bm = el.innerHTML);
-  $$("[data-en-label]").forEach(el => el.dataset.bmLabel = el.getAttribute("aria-label") || "");
-  $$("[data-en-alt]").forEach(el => el.dataset.bmAlt = el.getAttribute("alt") || "");
+  // English is the markup; BM sits in data-bm. The inline script at the end of <body> already stored the English in data-en.
+  $$("[data-bm]").forEach(el => { if (el.dataset.en === undefined) el.dataset.en = el.innerHTML; });
+  $$("[data-bm-label]").forEach(el => { if (el.dataset.enLabel === undefined) el.dataset.enLabel = el.getAttribute("aria-label") || ""; });
+  $$("[data-bm-alt]").forEach(el => { if (el.dataset.enAlt === undefined) el.dataset.enAlt = el.getAttribute("alt") || ""; });
   function setLang(l, first) {
-    LANG = l === "en" ? "en" : "bm";
+    LANG = l === "bm" ? "bm" : "en";
     document.documentElement.lang = LANG === "en" ? "en" : "ms";
-    $$("[data-en]").forEach(el => el.innerHTML = LANG === "en" ? el.dataset.en : el.dataset.bm);
-    $$("[data-en-label]").forEach(el => el.setAttribute("aria-label", LANG === "en" ? el.dataset.enLabel : el.dataset.bmLabel));
-    $$("[data-en-alt]").forEach(el => el.setAttribute("alt", LANG === "en" ? el.dataset.enAlt : el.dataset.bmAlt));
+    $$("[data-bm]").forEach(el => { const v = LANG === "en" ? el.dataset.en : el.dataset.bm; if (el.innerHTML !== v) el.innerHTML = v; });
+    $$("[data-bm-label]").forEach(el => el.setAttribute("aria-label", LANG === "en" ? el.dataset.enLabel : el.dataset.bmLabel));
+    $$("[data-bm-alt]").forEach(el => el.setAttribute("alt", LANG === "en" ? el.dataset.enAlt : el.dataset.bmAlt));
     $$("#lang button").forEach(b => { const on = b.dataset.l === LANG; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
     if (snd) snd.setAttribute("aria-label", film.muted ? t("soundOn") : t("soundOff"));
-    renderHeroPick(); renderGrid(); renderPresets(); renderCu(); updateCount();
-    if (qv.open && qvState) renderQV();
+    renderHeroPick(); renderGrid(); renderSetSection(); renderStudioProducts(); renderPresets(); renderDots(); renderCu(); updateCount();
+    if (qv.open && qvState) { renderQV(); if (qvState.isSet) renderQvSet(); else if (!qvImg.hidden) setQvImage(); }
     if (drawer.open) renderDrawer();
     const pol = $("#policy"); if (pol.open) openPolicy(pol.dataset.k);
     if (!first) store.set("bl-lang", LANG);
+    document.documentElement.classList.remove("lang-wait");
   }
   $$("#lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
   setLang(LANG, true);
 
   // keep tabs in sync
-  addEventListener("storage", e => { if (e.key === "bl-cart") { cart = store.get("bl-cart", []); updateCount(); if (drawer.open) renderDrawer(); } });
+  addEventListener("storage", e => { if (e.key === "bl-cart") { cart = migrate(store.get("bl-cart", [])); updateCount(); if (drawer.open) renderDrawer(); } });
 })();
