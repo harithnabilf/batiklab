@@ -19,8 +19,14 @@
   ];
   const PAT = Object.fromEntries(PATTERNS.map(p => [p.id, p]));
 
-  // Collection designs. Ids key the photo files (media/products/<product>-<id>.webp) and 3D textures.
-  const DESIGNS = PATTERNS.map(p => ({ ...p }));
+  // Collection designs: four motifs, each in its own colourway. Ids key the photo files
+  // (media/products/<product>-<id>.webp) and 3D textures (media/models/tex/<product>-<id>.webp).
+  const DESIGNS = [
+    { id: "indigo", bm: "Bunga Raya", en: "Bunga Raya (hibiscus)", bg: "#14244f", sw: "media/designs/indigo.webp" },
+    { id: "maroon", bm: "Awan Larat", en: "Awan Larat (cloud scrolls)", bg: "#5e1222", sw: "media/designs/maroon.webp" },
+    { id: "hijau", bm: "Pucuk Rebung", en: "Pucuk Rebung (bamboo shoots)", bg: "#1d4d43", sw: "media/designs/hijau.webp" },
+    { id: "krim", bm: "Daun", en: "Daun (leaves)", bg: "#efe4cf", sw: "media/designs/krim.webp" }
+  ];
   const DES = Object.fromEntries(DESIGNS.map(d => [d.id, d]));
 
   const PRODUCTS = [
@@ -48,15 +54,17 @@
   // Each product opens on a different design so the grid shows the range.
   const DEFAULT_DESIGN = { sleeve: "maroon", phone: "indigo", pods: "hijau", ipad: "krim", strap: "krim", mat: "maroon", pouch: "indigo" };
   // Which designs have a 3D texture for each product. Anything else shows the photo instead.
-  const ALL = DESIGNS.map(d => d.id);
-  const TEX3D = { sleeve: ALL, phone: ALL, pods: ALL, ipad: ALL, strap: ALL, mat: ALL, pouch: ALL };
+  // The phone case is built from clean geometry, so every design maps onto it. The other models are scans
+  // whose textures only exist for Bunga Raya, so other designs show the photo.
+  const ALL = DESIGNS.map(d => d.id), BR = ["indigo"];
+  const TEX3D = { sleeve: BR, phone: ALL, pods: BR, ipad: BR, strap: BR, mat: BR, pouch: BR };
   const has3d = (pid, des) => !!(TEX3D[pid] && TEX3D[pid].includes(des));
   const BASE_TEX = { sleeve: "indigo", phone: "indigo", pods: "indigo", ipad: "indigo", strap: "indigo", mat: "indigo", pouch: "indigo" }; // texture baked into each GLB
-  const CAM = { sleeve: "28deg 80deg 122%", phone: "30deg 80deg 118%", pods: "35deg 72deg 128%", ipad: "28deg 80deg 118%", strap: "25deg 78deg 122%", mat: "12deg 48deg 112%", pouch: "30deg 74deg 124%" };
+  const CAM = { sleeve: "28deg 80deg 122%", phone: "28deg 82deg 130%", pods: "35deg 72deg 128%", ipad: "28deg 80deg 118%", strap: "25deg 78deg 122%", mat: "12deg 48deg 112%", pouch: "30deg 74deg 124%" };
 
   // Set Lab: laptop sleeve + phone case + one piece the buyer picks. 15% off the three single prices, rounded down.
-  const SET_NAME = "Set Lab 3-in-1", SET_BASE = ["sleeve", "phone"], SET_THIRDS = ["pouch", "pods", "strap", "mat", "ipad"], SET_DEFAULT = "pods";
-  const SET_IMG = { pods: "set-lab" }; // photo per third piece; falls back to set-lab
+  const SET_NAME = "Set Lab 3-in-1", SET_BASE = ["sleeve", "phone"], SET_THIRDS = ["pouch", "pods", "strap", "mat", "ipad"], SET_DEFAULT = "pouch";
+  const SET_IMG = { pouch: "set-pouch", pods: "set-lab", strap: "set-strap", mat: "set-mat", ipad: "set-ipad" }; // photo per third piece
   const setWas = th => SET_BASE.reduce((a, id) => a + PROD[id].price, 0) + PROD[th].price;
   const setPrice = th => Math.floor(setWas(th) * 85 / 100);
   let setThird = SET_DEFAULT;
@@ -93,7 +101,7 @@
     soundOn: ["Hidupkan bunyi", "Turn sound on"], soundOff: ["Matikan bunyi", "Turn sound off"], openBag: ["Buka beg", "Open bag"],
     bagItems: ["item", "items"], preorder: ["Pra-tempahan", "Pre-order"], drag: ["Seret untuk pusing", "Drag to rotate"],
     policyShip: ["Penghantaran", "Shipping"], policyRet: ["Pemulangan", "Returns"], policyPriv: ["Privasi", "Privacy"], policyTerms: ["Terma", "Terms"],
-    setAlt: ["Laptop sleeve, phone case dan {x} bercorak Indigo Klasik di atas batu, dengan sebatang canting tembaga", "Laptop sleeve, phone case and {x} in Classic Indigo on a stone plinth, with a brass canting"]
+    setAlt: ["Laptop sleeve, phone case dan {x} bercorak Bunga Raya di atas batu, dengan sebatang canting tembaga", "Laptop sleeve, phone case and {x} in the Bunga Raya pattern on a stone plinth, with a brass canting"]
   };
   const t = k => (T[k] ? T[k][LANG === "en" ? 1 : 0] : k);
   const L = o => (o ? (LANG === "en" ? o.en : o.bm) : "");
@@ -143,7 +151,7 @@
       b.setAttribute("aria-checked", String(p.id === current));
       b.tabIndex = p.id === current ? 0 : -1;
       b.setAttribute("aria-label", L(p)); b.title = L(p); b.dataset.pat = p.id;
-      b.style.backgroundImage = DES_URL[p.id]; b.style.backgroundColor = p.bg;
+      b.style.backgroundImage = DES_URL[p.id]; b.style.backgroundColor = p.bg; if (p.sw) b.style.backgroundSize = "cover";
       b.addEventListener("click", () => {
         $$(".sw", container).forEach(x => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; });
         onPick(p.id);
@@ -220,7 +228,7 @@
   }
   if (heroMv) {
     heroMv.dataset.pid = "phone";
-    const frameHero = () => { heroMv.cameraOrbit = innerWidth < 760 ? "28deg 82deg 138%" : "28deg 82deg 112%"; };
+    const frameHero = () => { heroMv.cameraOrbit = innerWidth < 760 ? "24deg 84deg 150%" : "24deg 84deg 128%"; };
     frameHero(); addEventListener("resize", frameHero);
     watchModel(heroMv);
     const t0 = performance.now();
@@ -284,7 +292,11 @@
     const img = $("#setImg"), base = setImgFor(setThird);
     const shows = Object.keys(SET_IMG).find(k => SET_IMG[k] === base) || "pods";
     const src = `media/img/${base}-1200.webp`;
-    if (!img.src.endsWith(src)) { img.src = src; img.srcset = `media/img/${base}-1200.webp 1200w, media/img/${base}-2400.webp 2400w`; }
+    if (!img.src.endsWith(src)) {
+      const n = new Image(); n.srcset = `media/img/${base}-1200.webp 1200w, media/img/${base}-2400.webp 2400w`; n.sizes = img.sizes; n.src = src;
+      img.style.opacity = ".35";
+      n.decode().catch(() => {}).finally(() => { img.srcset = n.srcset; img.src = src; img.style.opacity = ""; });
+    }
     img.alt = t("setAlt").replace("{x}", PROD[shows].name);
   }
   $("#openSet").addEventListener("click", () => openQV("set"));

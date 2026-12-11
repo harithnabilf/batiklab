@@ -8,12 +8,12 @@
 <meta name="theme-color" content="#0b1430">
 <meta property="og:title" content="BatikLab">
 <meta property="og:description" content="Tradition at your fingertips. Batik patterns drawn with a canting, on the gadgets you carry every day.">
-<meta property="og:image" content="media/img/set-lab-1200.webp">
+<meta property="og:image" content="media/img/set-pouch-1200.webp">
 <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=14">
 <script>(function(d){d.classList.add("js");try{if(JSON.parse(localStorage.getItem("bl-lang"))==="bm"){d.lang="ms";d.classList.add("lang-wait");setTimeout(function(){d.classList.remove("lang-wait")},2500)}}catch(e){}})(document.documentElement)</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
@@ -60,7 +60,7 @@
     <model-viewer id="heroMv" class="hero-mv" src="media/models/phone.glb" alt="BatikLab phone case with a batik pattern, drag to rotate" data-bm-alt="Phone case BatikLab bercorak batik, boleh dipusing"
       camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none"
       auto-rotate auto-rotate-delay="0" rotation-per-second="16deg"
-      camera-orbit="28deg 82deg 112%" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 120deg auto" field-of-view="26deg"
+      camera-orbit="24deg 84deg 128%" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 120deg auto" field-of-view="26deg"
       environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" loading="eager"></model-viewer>
   </div>
   <div class="hero-pick">
@@ -91,7 +91,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="koleksiTitle" data-bm="Koleksi.">The collection.</h2>
-      <p class="lead" data-bm="Tujuh produk, empat corak. Pelajar dapat diskaun 10%.">Seven products, four patterns. Students get 10% off.</p>
+      <p class="lead" data-bm="Tujuh produk, empat motif batik. Pelajar dapat diskaun 10%.">Seven products, four batik motifs. Students get 10% off.</p>
     </div>
     <ul class="grid" id="grid"></ul>
   </div>
@@ -100,7 +100,7 @@
 <!-- SET LAB -->
 <section class="setlab" id="set" aria-labelledby="setTitle">
   <picture class="set-img">
-    <img id="setImg" src="media/img/set-lab-1200.webp" srcset="media/img/set-lab-1200.webp 1200w, media/img/set-lab-2400.webp 2400w" sizes="100vw" alt="Laptop sleeve, phone case and AirPods case in Classic Indigo on a stone plinth, with a brass canting" data-bm-alt="Laptop sleeve, phone case dan AirPods case bercorak Indigo Klasik di atas batu, dengan sebatang canting tembaga" loading="lazy" width="2400" height="1350">
+    <img id="setImg" src="media/img/set-pouch-1200.webp" srcset="media/img/set-pouch-1200.webp 1200w, media/img/set-pouch-2400.webp 2400w" sizes="100vw" alt="Laptop sleeve, phone case and Tech Pouch in the Bunga Raya pattern on a stone plinth, with a brass canting" loading="lazy" width="2400" height="1350">
   </picture>
   <div class="set-copy">
     <h2 id="setTitle">Set Lab 3-in-1.</h2>
@@ -345,6 +345,6 @@ q("[data-bm-label]").forEach(function(e){e.dataset.enLabel=e.getAttribute("aria-
 q("[data-bm-alt]").forEach(function(e){e.dataset.enAlt=e.getAttribute("alt")||"";if(bm)e.setAttribute("alt",e.dataset.bmAlt)});
 if(bm)q("#lang button").forEach(function(b){var on=b.dataset.l==="bm";b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
 d.classList.remove("lang-wait")})(document.documentElement)</script>
-<script src="js/app.js?v=13" defer></script>
+<script src="js/app.js?v=15" defer></script>
 </body>
 </html>
