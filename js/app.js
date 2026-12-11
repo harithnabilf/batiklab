@@ -166,6 +166,8 @@
   }
   if (heroMv) {
     heroMv.dataset.pid = "phone";
+    const frameHero = () => { heroMv.cameraOrbit = innerWidth < 760 ? "28deg 82deg 138%" : "28deg 82deg 112%"; };
+    frameHero(); addEventListener("resize", frameHero);
     watchModel(heroMv);
     const t0 = performance.now();
     const show = () => setTimeout(() => hero.classList.add("ready"), Math.max(0, 1100 - (performance.now() - t0)));
