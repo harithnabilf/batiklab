@@ -80,10 +80,10 @@
   const rm = n => "RM" + (Math.round(n * 100) / 100).toFixed(Number.isInteger(Math.round(n * 100) / 100) ? 0 : 2);
 
   const POLICIES = {
-    ship: { t: "policyShip", bm: ["Kami menghantar ke seluruh Malaysia. Kos penghantaran ialah RM8, dan percuma untuk tempahan RM100 ke atas selepas diskaun.", "Produk biasa dihantar dalam 3 hingga 5 hari bekerja. Produk Reka sendiri perlu 7 hari bekerja untuk siap sebelum dihantar.", "Nombor penjejakan akan diberi apabila bungkusan dihantar."],
-      en: ["We ship anywhere in Malaysia. Shipping is RM8, and free on orders of RM100 or more after discounts.", "Standard pieces ship in 3 to 5 working days. Custom pieces take 7 working days to make before they ship.", "You will get a tracking number when the parcel leaves us."] },
-    returns: { t: "policyRet", bm: ["Anda boleh memulangkan produk dalam 14 hari selepas diterima jika ia belum digunakan dan masih dalam bungkusan asal.", "Produk Reka sendiri dibuat khas untuk anda, jadi ia tidak boleh dipulangkan kecuali rosak semasa sampai.", "Jika produk sampai rosak, hubungi kami dengan gambar dalam 7 hari dan kami akan gantikan."],
-      en: ["You can return a piece within 14 days of delivery if it is unused and in its original packaging.", "Custom pieces are made for you, so they cannot be returned unless they arrive damaged.", "If a piece arrives damaged, send us a photo within 7 days and we will replace it."] },
+    ship: { t: "policyShip", bm: ["Kami menghantar ke seluruh Malaysia. Kos penghantaran ialah RM8, dan percuma untuk tempahan RM100 ke atas selepas diskaun.", "Produk biasa dihantar dalam 3 hingga 5 hari bekerja. Produk Reka sendiri perlu 7 hari bekerja untuk siap sebelum dihantar."],
+      en: ["We ship anywhere in Malaysia. Shipping is RM8, and free on orders of RM100 or more after discounts.", "Standard pieces ship in 3 to 5 working days. Custom pieces take 7 working days to make before they ship."] },
+    returns: { t: "policyRet", bm: ["Anda boleh memulangkan produk dalam 14 hari selepas diterima jika ia belum digunakan dan masih dalam bungkusan asal.", "Produk Reka sendiri dibuat khas untuk anda, jadi ia tidak boleh dipulangkan kecuali rosak semasa sampai.", "Produk yang sampai dalam keadaan rosak akan kami gantikan tanpa kos."],
+      en: ["You can return a piece within 14 days of delivery if it is unused and in its original packaging.", "Custom pieces are made for you, so they cannot be returned unless they arrive damaged.", "If a piece arrives damaged, we will replace it at no cost."] },
     privacy: { t: "policyPriv", bm: ["Beg dan pra-tempahan anda disimpan dalam pelayar anda sahaja (localStorage). Laman ini tidak menghantar butiran anda ke mana-mana pelayan dan tidak menggunakan kuki penjejakan.", "Fon dimuatkan daripada Google Fonts, dan penonton 3D daripada jsDelivr. Perkhidmatan ini boleh melihat alamat IP anda semasa memuatkan fail.", "Untuk memadam data anda, kosongkan beg atau padam data laman ini dalam tetapan pelayar."],
       en: ["Your bag and pre-orders are stored in your own browser only (localStorage). This site does not send your details to any server and uses no tracking cookies.", "Fonts load from Google Fonts and the 3D viewer from jsDelivr. Those services can see your IP address when the files load.", "To delete your data, empty your bag or clear this site's data in your browser settings."] },
     terms: { t: "policyTerms", bm: ["BatikLab ialah projek konsep pelajar untuk pertandingan Prompt to Profit, FTSM UKM.", "Harga, diskaun dan polisi di laman ini ialah cadangan kami untuk pelancaran. Pra-tempahan tidak mengikat dan tiada bayaran diambil.", "Gambar produk dan model 3D ialah visual konsep. Produk sebenar mungkin berbeza sedikit."],
@@ -217,7 +217,7 @@
   $("#grid").addEventListener("click", e => {
     const v = e.target.closest("[data-view]"); if (v) return openQV(v.dataset.view);
     const q = e.target.closest("[data-quick]");
-    if (q) { const p = PROD[q.dataset.quick]; if (p.opt && p.opt.type === "text") return openQV(p.id); addToCart({ type: "product", id: p.id, pattern: tilePat[p.id] || "indigo", opts: p.opt ? { [p.opt.key]: p.opt.values[0][0] } : {}, qty: 1 }); }
+    if (q) { const p = PROD[q.dataset.quick]; if (p.opt) return openQV(p.id); addToCart({ type: "product", id: p.id, pattern: tilePat[p.id] || "indigo", opts: {}, qty: 1 }); }
   });
 
   /* ---------------- quick view ---------------- */
@@ -432,7 +432,10 @@
   $$("dialog").forEach(d => {
     d.addEventListener("click", e => {
       if (e.target.closest("[data-close]")) { d.close(); return; }
-      if (e.target === d) d.close(); // click on backdrop
+      if (e.target === d) { // only a click outside the dialog box counts as a backdrop click
+        const r = d.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+      }
     });
     d.addEventListener("close", () => {
       if (d === drawer && view === "done") { lastOrder = null; view = "bag"; }

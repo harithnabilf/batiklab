@@ -293,7 +293,6 @@ dialog::backdrop{background:rgba(5,8,18,.6);backdrop-filter:blur(6px);-webkit-ba
 .qv-hint{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:var(--ink-mute)}
 .mv-progress{position:absolute;left:50%;bottom:52px;width:120px;height:2px;margin-left:-60px;background:rgba(20,24,35,.1);border-radius:2px;overflow:hidden}
 .mv-progress span{display:block;height:100%;width:var(--p,0%);background:var(--nila);transition:width .2s}
-.ar-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:46px;padding:9px 16px;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 .qv-info{padding:44px 40px 36px;overflow:auto}
 .qv-info h2{font-size:clamp(34px,3.6vw,46px)}
 .qv-price{font-size:22px;font-weight:600;margin-top:10px}
@@ -311,12 +310,13 @@ dialog::backdrop{background:rgba(5,8,18,.6);backdrop-filter:blur(6px);-webkit-ba
 .qty button{width:40px;height:100%;font-size:20px;color:var(--ink)}
 .qty span{min-width:22px;text-align:center;font-weight:600}
 .qv-err,.f-err{color:#a12a2a;font-size:14px;min-height:20px;margin-top:10px}
+.f-err:empty{min-height:0}
 .qv-notes{margin-top:22px;border-top:1px solid var(--line-light);padding-top:18px;display:grid;gap:8px;font-size:14px;color:var(--ink-mute)}
 .qv-notes li{padding-left:18px;position:relative}
 .qv-notes li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--emas)}
 
 /* drawer */
-.drawer{position:fixed;inset:0 0 0 auto;margin:0 0 0 auto;width:min(460px,100vw);height:100svh;max-height:100svh;border-radius:0}
+.drawer{position:fixed;inset:0 0 0 auto;margin:0 0 0 auto;width:min(460px,100vw);max-width:100vw;height:100svh;max-height:100svh;border-radius:0}
 .drawer[open]{animation:slide .45s var(--ease)}
 @keyframes slide{from{transform:translateX(40px);opacity:0}}
 .drawer-in{height:100%;display:flex;flex-direction:column}
@@ -420,6 +420,8 @@ dialog::backdrop{background:rgba(5,8,18,.6);backdrop-filter:blur(6px);-webkit-ba
   .qv-grid{max-height:100svh}
   .policy{padding:40px 24px 28px}
   .form .two{grid-template-columns:1fr}
+  .drawer-head h2{font-size:27px;padding-right:44px}
+  .drawer-head,.drawer-body,.drawer-foot{padding-left:20px;padding-right:20px}
 }
 @media (max-width:440px){
   .grid{grid-template-columns:1fr 1fr;gap:36px 14px}
