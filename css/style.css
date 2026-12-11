@@ -7,7 +7,7 @@
   --emas:#c9a24a;       /* wax gold */
   --emas-soft:#e3c983;
   --krim:#f3ece0;       /* cream, text on dark */
-  --krim-mute:rgba(243,236,224,.78);  /* about 9.5:1 on --malam */
+  --krim-mute:rgba(243,236,224,.78);  /* 9.7:1 on --malam (was .66, 7.2:1) */
   --krim-faint:rgba(243,236,224,.14);
   --marun:#8a1c2b;
   --studio:#eeede9;     /* light sections, close to the photo studio grey */
@@ -265,7 +265,7 @@ input[type=range]{width:100%;accent-color:var(--nila)}
 .mock.pouch .loop{left:-34px;top:26px;width:46px;height:78px;border:8px solid #9a6a3a;border-right:0;border-radius:40px 0 0 40px;box-shadow:-2px 4px 6px rgba(0,0,0,.25)}
 
 /* name on the piece: foil-stamped letters */
-.foil{position:absolute;z-index:4;display:flex;font-family:var(--serif);font-weight:600;line-height:1;letter-spacing:.2em;white-space:nowrap;pointer-events:none;padding-left:.2em}
+.foil{position:absolute;z-index:4;display:flex;width:max-content;transition:none;font-family:var(--serif);font-weight:600;line-height:1;letter-spacing:.2em;white-space:nowrap;pointer-events:none;padding-left:.2em}
 .foil[hidden]{display:none}
 .foil span{display:inline-block;color:transparent;background:linear-gradient(180deg,#fff3cf 0%,#ecd08b 28%,#b88b35 55%,#8f6a24 70%,#e6c97f 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 .6px 0 rgba(0,0,0,.6)) drop-shadow(0 0 1.5px rgba(0,0,0,.4))}
 .foil.on-light span{background:linear-gradient(180deg,#a8812f 0%,#7a5718 45%,#5c3f0c 70%,#9b7428 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 .8px 0 rgba(255,255,255,.75)) drop-shadow(0 -.5px 0 rgba(0,0,0,.25))}
@@ -474,8 +474,8 @@ dialog::backdrop{background:rgba(5,8,18,.6);backdrop-filter:blur(6px);-webkit-ba
   .tile .sw{width:20px;height:20px}
   .setlab{flex-direction:column;align-items:stretch;min-height:0}
   .set-img{position:relative;aspect-ratio:4/3}
-  .set-img img{object-position:62% 50%}
-  .setlab::after{background:linear-gradient(180deg,rgba(7,11,24,0) 35%,rgba(7,11,24,1) 75%);height:calc(100vw*.75)}
+  .set-img img{object-position:90% 62%}
+  .setlab::after{background:linear-gradient(180deg,rgba(7,11,24,0) 62%,rgba(7,11,24,1) 100%);height:calc(100vw*.75)}
   .set-copy{padding:8px 24px 80px}
   .steps{padding:4px 20px 4px}
   .step{padding:20px 0 22px}
@@ -508,7 +508,7 @@ dialog::backdrop{background:rgba(5,8,18,.6);backdrop-filter:blur(6px);-webkit-ba
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
   .js .hero .wax-line{stroke-dashoffset:0}
   .film-frame{--s:1!important}
 }

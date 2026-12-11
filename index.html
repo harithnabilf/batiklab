@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=17">
 <script>(function(d){d.classList.add("js");try{if(JSON.parse(localStorage.getItem("bl-lang"))==="bm"){d.lang="ms";d.classList.add("lang-wait");setTimeout(function(){d.classList.remove("lang-wait")},2500)}}catch(e){}})(document.documentElement)</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
@@ -345,6 +345,6 @@ q("[data-bm-label]").forEach(function(e){e.dataset.enLabel=e.getAttribute("aria-
 q("[data-bm-alt]").forEach(function(e){e.dataset.enAlt=e.getAttribute("alt")||"";if(bm)e.setAttribute("alt",e.dataset.bmAlt)});
 if(bm)q("#lang button").forEach(function(b){var on=b.dataset.l==="bm";b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
 d.classList.remove("lang-wait")})(document.documentElement)</script>
-<script src="js/app.js?v=15" defer></script>
+<script src="js/app.js?v=17" defer></script>
 </body>
 </html>

@@ -592,7 +592,7 @@
   // size of each mock in px (before fitting), extra scale for small pieces, and where the foil name sits
   const MOCK = {
     laptop: { w: 420, h: 292, fit: 1, foil: { css: "right:30px;bottom:26px", fs: 21, max: 220 } },
-    phone: { w: 184, h: 372, fit: 1, foil: { css: "left:50%;bottom:52px;transform:translateX(-50%)", fs: 16, max: 136 } },
+    phone: { w: 184, h: 372, fit: 1, foil: { css: "left:50%;bottom:54px;transform:translateX(-50%)", fs: 18, max: 150 } },
     pods: { w: 170, h: 146, fit: 1.45, foil: { css: "left:50%;top:78px;transform:translateX(-50%)", fs: 12, max: 122 } },
     ipad: { w: 280, h: 360, fit: 1, foil: { css: "left:50%;bottom:36px;transform:translateX(-50%)", fs: 18, max: 200 } },
     strap: { w: 440, h: 62, fit: 1, foil: { css: "left:310px;top:50%;transform:translate(-50%,-50%)", fs: 16, max: 132 } },
@@ -625,7 +625,7 @@
     [...name].forEach((ch, i) => { const s = document.createElement("span"); s.textContent = ch === " " ? " " : ch; if (i >= same && !reduce) s.className = "new"; foil.appendChild(s); });
     foilPrev = name;
     foil.hidden = !name;
-    if (name) { const w = foil.scrollWidth; if (w > m.foil.max) foil.style.fontSize = Math.max(7, m.foil.fs * m.foil.max / w).toFixed(2) + "px"; }
+    if (name) { const w = foil.offsetWidth; if (w > m.foil.max) foil.style.fontSize = Math.max(7, m.foil.fs * m.foil.max / w).toFixed(2) + "px"; }
   }
   function fitMock() {
     const stage = $("#cuStage"), el = $("#cuMain"), m = MOCK[cu.prod];
