@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=21">
 <script>(function(d){d.classList.add("js");try{if(JSON.parse(localStorage.getItem("bl-lang"))==="bm"){d.lang="ms";d.classList.add("lang-wait");setTimeout(function(){d.classList.remove("lang-wait")},2500)}}catch(e){}})(document.documentElement)</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
@@ -288,7 +288,7 @@
   <button type="button" class="x" data-close aria-label="Close" data-bm-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="qv-grid">
     <div class="qv-media">
-      <model-viewer id="qvMv" class="qv-mv" camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none" auto-rotate auto-rotate-delay="3000" rotation-per-second="14deg" environment-image="neutral" exposure="1.05" shadow-intensity="1" shadow-softness="1" field-of-view="28deg" reveal="auto">
+      <model-viewer id="qvMv" class="qv-mv" max-camera-orbit="auto auto 300%" camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none" auto-rotate auto-rotate-delay="3000" rotation-per-second="14deg" environment-image="neutral" exposure="1.05" shadow-intensity="1" shadow-softness="1" field-of-view="28deg" reveal="auto">
         <div slot="progress-bar" class="mv-progress"><span></span></div>
       </model-viewer>
       <img id="qvImg" class="qv-img" alt="" hidden>
@@ -345,6 +345,6 @@ q("[data-bm-label]").forEach(function(e){e.dataset.enLabel=e.getAttribute("aria-
 q("[data-bm-alt]").forEach(function(e){e.dataset.enAlt=e.getAttribute("alt")||"";if(bm)e.setAttribute("alt",e.dataset.bmAlt)});
 if(bm)q("#lang button").forEach(function(b){var on=b.dataset.l==="bm";b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
 d.classList.remove("lang-wait")})(document.documentElement)</script>
-<script src="js/app.js?v=17" defer></script>
+<script src="js/app.js?v=21" defer></script>
 </body>
 </html>

@@ -60,7 +60,7 @@
   const TEX3D = { sleeve: BR, phone: ALL, pods: BR, ipad: BR, strap: BR, mat: BR, pouch: BR };
   const has3d = (pid, des) => !!(TEX3D[pid] && TEX3D[pid].includes(des));
   const BASE_TEX = { sleeve: "indigo", phone: "indigo", pods: "indigo", ipad: "indigo", strap: "indigo", mat: "indigo", pouch: "indigo" }; // texture baked into each GLB
-  const CAM = { sleeve: "28deg 80deg 122%", phone: "28deg 82deg 130%", pods: "35deg 72deg 128%", ipad: "28deg 80deg 118%", strap: "25deg 78deg 122%", mat: "12deg 48deg 112%", pouch: "30deg 74deg 124%" };
+  const CAM = { sleeve: "28deg 80deg 122%", phone: "26deg 84deg 142%", pods: "35deg 72deg 128%", ipad: "28deg 80deg 118%", strap: "25deg 78deg 122%", mat: "12deg 48deg 112%", pouch: "30deg 74deg 124%" };
 
   // Set Lab: laptop sleeve + phone case + one piece the buyer picks. 15% off the three single prices, rounded down.
   const SET_NAME = "Set Lab 3-in-1", SET_BASE = ["sleeve", "phone"], SET_THIRDS = ["pouch", "pods", "strap", "mat", "ipad"], SET_DEFAULT = "pouch";
@@ -337,7 +337,8 @@
   }
   function renderQvSet() {
     const s = qvState, ids = [...SET_BASE, s.third];
-    qvSet.innerHTML = ids.map(id => `<img src="media/products/${id}-${s.pattern}.webp" alt="${PROD[id].name}, ${L(DES[s.pattern])}" width="1000" height="1000">`).join("");
+    qvSet.innerHTML = ids.map(id => `<img src="media/products/${id}-${s.pattern}.webp" alt="${PROD[id].name}, ${L(DES[s.pattern])}" width="1000" height="1000">`).join("") +
+      `<div class="qv-set-tag" aria-hidden="true"><b>3-in-1</b><span class="save-tag">${t("save")} ${rm(setWas(s.third) - setPrice(s.third))}</span></div>`;
   }
   function renderQV() {
     const s = qvState;
@@ -591,7 +592,7 @@
   const STUDIO_TO_ID = Object.fromEntries(PRODUCTS.map(p => [p.studio, p.id]));
   // size of each mock in px (before fitting), extra scale for small pieces, and where the foil name sits
   const MOCK = {
-    laptop: { w: 420, h: 292, fit: 1, foil: { css: "right:30px;bottom:26px", fs: 21, max: 220 } },
+    laptop: { w: 420, h: 292, fit: 1, foil: { css: "right:44px;bottom:24px", fs: 21, max: 210 } },
     phone: { w: 184, h: 372, fit: 1, foil: { css: "left:50%;bottom:54px;transform:translateX(-50%)", fs: 18, max: 150 } },
     pods: { w: 170, h: 146, fit: 1.45, foil: { css: "left:50%;top:78px;transform:translateX(-50%)", fs: 12, max: 122 } },
     ipad: { w: 280, h: 360, fit: 1, foil: { css: "left:50%;bottom:36px;transform:translateX(-50%)", fs: 18, max: 200 } },
